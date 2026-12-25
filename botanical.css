@@ -1,0 +1,118 @@
+/* Botanical edition: a print-led visual identity, with plain reading surfaces.
+   Original illustration built for DTZ. The theme can be turned off in one tap. */
+.mode-btn{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-width:44px;width:auto;padding:0 10px;height:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;font-size:.81rem;font-weight:600;white-space:nowrap;color:var(--ink);background:var(--paper)}
+.theme-swatch{flex:0 0 15px;width:15px;height:15px;border-radius:50%;border:1px solid var(--muted);background:#fff}
+body[data-theme=night] .theme-swatch{background:#374251;border-color:#8194aa}
+body[data-theme=tropical] .theme-swatch{border-color:#b18b5c;background:conic-gradient(#30745c 0 33.3%,#d76a4f 33.3% 66.6%,#eac56c 66.6% 100%)}
+.cover-visual{display:none}
+body[data-theme=tropical]{
+ --bg:#fbf8ef;--surface:#fffdf6;--paper:#fffdf6;--ink:#24382e;--muted:#607067;--line:#e4ddc9;
+ --blue:#145f48;--green:#145f48;--red:#a64637;--subtle:#f1ead9;--pale:#f1eddf;--active:#e6eddc;
+ --good:#e5efdf;--bad:#faeae2;--coral:#bb4b3b;--marigold:#e5b24c;--forest:#16543f;--bluebird:#41677d;
+ background:var(--bg);color:var(--ink)
+}
+body[data-theme=tropical] main{background:var(--bg)}
+body[data-theme=tropical] .sidebar{background:#f8f2e3;border-color:var(--line)}
+body[data-theme=tropical] .brand-mark{background:var(--forest);color:#fff7e8}
+body[data-theme=tropical] header{border-bottom-color:#ddd6c2}
+body[data-theme=tropical] header h1{font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;font-weight:700;letter-spacing:-.4px;color:#23483a}
+body[data-theme=tropical] .eyebrow{letter-spacing:.8px;color:#6b7567}
+body[data-theme=tropical] .home-heading p{color:#627064}
+body[data-theme=tropical] .primary{background:#16543f;color:#fff9eb;border-color:#16543f}
+body[data-theme=tropical] .primary:hover{background:#1b6c4e}
+body[data-theme=tropical] .secondary{background:#e8eddc;color:#22523d}
+body[data-theme=tropical] .ghost{background:#fffdf6;color:#26483b}
+body[data-theme=tropical] .icon-btn{background:transparent}
+body[data-theme=tropical] .mobile-nav{background:#fffaf0;border-color:#ddd5bc}
+body[data-theme=tropical] .mobile-nav .nav-btn.active{color:#15573f}
+body[data-theme=tropical] .mobile-nav .nav-btn.active span svg{stroke-width:2}
+body[data-theme=tropical] .mobile-nav .nav-btn:not(.active){color:#647269}
+/* The cover is set beside the lesson information, never behind text. */
+body[data-theme=tropical] .next-study{position:relative;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);padding:0;gap:0;overflow:hidden;border:1px solid #dcd1b6;border-radius:11px;background:#fff9ec}
+body[data-theme=tropical] .next-copy{padding:18px 15px 15px;min-width:0}
+body[data-theme=tropical] .cover-visual{display:block;min-width:0;background:#f1dfb8 url("botanical.svg") center/cover no-repeat;border-left:1px solid #e5d7b6}
+body[data-theme=tropical] .next-study h2{color:#244437;font-family:Georgia,"Times New Roman",serif;font-size:1.28rem;font-weight:700;letter-spacing:-.3px;line-height:1.3}
+body[data-theme=tropical] .next-study p{color:#536b5f;font-size:.87rem;line-height:1.43}
+body[data-theme=tropical] .next-label{font-size:.68rem;letter-spacing:.6px;color:#9e3f36}
+body[data-theme=tropical] .next-label small{font-size:.7rem;letter-spacing:0;color:#6a7569;white-space:nowrap}
+body[data-theme=tropical] .next-copy .next-label{align-items:flex-start;flex-wrap:wrap;gap:3px 8px}
+body[data-theme=tropical] .next-copy .next-label small{white-space:normal}
+body[data-theme=tropical] .next-study .primary{font-size:.83rem;white-space:normal;padding:10px 8px}
+body[data-theme=tropical] .progress-label{color:#617265;font-size:.72rem}
+body[data-theme=tropical] .thin-progress{background:#e3ddc8}
+body[data-theme=tropical] .thin-progress i,body[data-theme=tropical] .deck-track i{background:#b94f3b}
+body[data-theme=tropical] .desk-section h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.12rem;color:#284f3e;letter-spacing:0}
+body[data-theme=tropical] .deck-shortcut{border-bottom:1px solid #e2d9bf;border-top:0;background:#fffdf6;border-radius:9px;padding:13px 15px 12px;border:1px solid #e5d9bb}
+body[data-theme=tropical] .deck-shortcut .next-label{display:block}
+body[data-theme=tropical] .deck-shortcut h3{color:#254c3b;font-size:1.03rem;font-weight:650}
+body[data-theme=tropical] .deck-shortcut .primary{background:#f0d283;color:#2f412b;border-color:#e4be6c}
+body[data-theme=tropical] .deck-shortcut .primary:hover{background:#e8be62}
+body[data-theme=tropical] .quick-link{border-color:#e4ddc9}
+body[data-theme=tropical] .quick-link .quick-icon{width:29px;height:29px;border-radius:8px;color:#1b6046;background:#e6eedb}
+body[data-theme=tropical] .quick-link .quick-icon svg{width:18px;height:18px}
+body[data-theme=tropical] .quick-link[data-go=reading] .quick-icon{background:#def0da;color:#28633f}
+body[data-theme=tropical] .quick-link[data-go=listening] .quick-icon{background:#f8e6b2;color:#70501c}
+body[data-theme=tropical] .quick-link[data-go=writing] .quick-icon{background:#f8dfd3;color:#994237}
+body[data-theme=tropical] .quick-link[data-go=speaking] .quick-icon{background:#dcebef;color:#365e74}
+body[data-theme=tropical] .quick-link[data-go=grammar] .quick-icon{background:#e5e9d8;color:#49683a}
+body[data-theme=tropical] .quick-link[data-go=words] .quick-icon{background:#f4e3ba;color:#715f2c}
+body[data-theme=tropical] .quick-link strong{color:#263b32}
+body[data-theme=tropical] .quick-link small{color:#667166}
+body[data-theme=tropical] .row-arrow{color:#7b8476}
+body[data-theme=tropical] .quick-link:hover{background:#f5efdf}
+body[data-theme=tropical] .progress-stats strong{color:#2c5945}
+body[data-theme=tropical] .course-number{background:#e4ebd6;color:#22543c}
+body[data-theme=tropical] .course-row:nth-child(3n+2) .course-number{background:#f5e1b5;color:#6a4d16}
+body[data-theme=tropical] .course-row:nth-child(3n+3) .course-number{background:#f3ded6;color:#9a493b}
+body[data-theme=tropical] .course-meta{color:#69796a}
+body[data-theme=tropical] .chapter-title h2,body[data-theme=tropical] .grammar-sheet h2,body[data-theme=tropical] .book-section h2,body[data-theme=tropical] .deck-progress h2{color:#254c3b}
+body[data-theme=tropical] .chapter-title h2{font-family:Georgia,"Times New Roman",serif;font-size:1.38rem;letter-spacing:-.3px}
+body[data-theme=tropical] .chapter-tabs{background:#ede8d5}
+body[data-theme=tropical] .chapter-tabs .chapter-tab.active{background:#fffcf2;color:#145f48}
+body[data-theme=tropical] .concept-link.active{background:#e6eddc;color:#20553e}
+body[data-theme=tropical] .explanation-label{color:#9e493d}
+body[data-theme=tropical] .grammar-reference .grammar-table thead th{background:#efe8d5;color:#526853;border-color:#e1d9c0}
+body[data-theme=tropical] .grammar-reference .grammar-table tbody th{color:#226146}
+body[data-theme=tropical] .grammar-reference .grammar-table tbody td,body[data-theme=tropical] .grammar-reference .grammar-table tbody th{background:#fbf8ef;border-color:#e5ddc8}
+body[data-theme=tropical] .grammar-reference .grammar-table tbody tr:nth-child(even) td{background:#fbf8ef}
+body[data-theme=tropical] .table-record h3{color:#28563e}
+body[data-theme=tropical] .table-view-toggle button.selected{background:#e6eddc;color:#20553e}
+body[data-theme=tropical] .inline-drill{background:#f6f1e2;border-color:#e0d6b7}
+body[data-theme=tropical] .drill-meter .bar i{background:#1d6a4c}
+body[data-theme=tropical] .drill-prompt{color:#2c493a}
+body[data-theme=tropical] .deck-kicker{color:#a3483a}
+body[data-theme=tropical] .recall-card{position:relative;border-color:#e2d5b8;background:#fffcf3;padding-top:29px;overflow:hidden}
+body[data-theme=tropical] .recall-card::before{content:"";position:absolute;inset:0 0 auto;height:13px;background:#e6c47b url("botanical.svg") center 48%/260px auto repeat-x;pointer-events:none;border-bottom:1px solid #e3cda4}
+body[data-theme=tropical] .recall-front>strong{font-family:Georgia,"Times New Roman",serif;color:#254437;font-size:1.58rem;letter-spacing:-.3px}
+body[data-theme=tropical] .recall-language{color:#a3483a}
+body[data-theme=tropical] .answer-word>strong{font-family:Georgia,"Times New Roman",serif;color:#254437}
+body[data-theme=tropical] .audio-word{background:#e5eedc;color:#1a6244}
+body[data-theme=tropical] .rating:first-child{background:#fae9df;color:#a3483a;border-color:#ead3c6}
+body[data-theme=tropical] .rating:nth-child(2){background:#f7ecd0;color:#795c25;border-color:#eadbb6}
+body[data-theme=tropical] .rating:nth-child(3){background:#e2efde;color:#215b3d;border-color:#d6e5cb}
+body[data-theme=tropical] .rating:nth-child(4){background:#dceeea;color:#27645a;border-color:#cee0d9}
+body[data-theme=tropical] .choice.good{background:#e3eedb;color:#23543c}
+body[data-theme=tropical] .choice.bad{background:#f9e3dc;color:#9c4839}
+@media(min-width:1000px){
+ body[data-theme=tropical] .next-copy{padding:21px 19px 18px}
+ body[data-theme=tropical] .next-study h2{font-size:1.42rem}
+}
+@media(max-width:767px){
+ .mode-btn{font-size:.78rem;padding:0 9px}
+ body[data-theme=tropical] header h1{font-size:1.43rem}
+ body[data-theme=tropical] .next-study{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+ body[data-theme=tropical] .next-copy{padding:15px 12px 13px}
+ body[data-theme=tropical] .next-study h2{font-size:1.15rem;line-height:1.25;margin:9px 0 5px}
+ body[data-theme=tropical] .next-study p{font-size:.83rem;margin-bottom:12px}
+ body[data-theme=tropical] .next-study .primary{font-size:.81rem;min-height:46px;padding:8px 7px}
+ body[data-theme=tropical] .next-study .progress-label{font-size:.68rem}
+ body[data-theme=tropical] .cover-visual{background-position:49% 49%}
+ body[data-theme=tropical] .deck-shortcut{padding:12px 13px}
+ body[data-theme=tropical] .recall-card{padding-top:28px}
+ body[data-theme=tropical] .recall-front>strong{font-size:1.45rem}
+}
+@media(max-width:359px){
+ body[data-theme=tropical] .next-study{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+ .mode-btn{font-size:.72rem;padding:0 7px}
+ body[data-theme=tropical] .next-copy{padding:12px 10px}
+}

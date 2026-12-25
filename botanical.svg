@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="560" viewBox="0 0 420 560" role="img" aria-label="Original tropical botanical illustration">
+<defs>
+ <g id="leaf" stroke="#28594b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M0 94C-28 62-40 23 0 0c38 30 35 62 0 94Z"/><path fill="none" d="M0 88V8M0 30l-14-12M0 45l17-16M0 59l-20-19M0 72l17-16"/></g>
+ <g id="fern" stroke-linecap="round" fill="none"><path stroke="#195842" stroke-width="2.5" d="M0 138Q-16 67 0 0"/><g fill="#4a8f55" stroke="#195842" stroke-width="1.1"><path d="M-1 116Q-30 118-63 87Q-23 81-1 116Z"/><path d="M-4 101Q21 63 59 64Q37 102-4 101Z"/><path d="M-6 83Q-37 75-58 43Q-16 46-6 83Z"/><path d="M-6 68Q22 32 48 36Q31 70-6 68Z"/><path d="M-6 51Q-33 42-37 14Q-9 24-6 51Z"/><path d="M-3 36Q20 4 25 8Q28 29-3 36Z"/><path d="M0 18Q-13-4 3-18Q15 0 0 18Z"/></g></g>
+ <g id="bloom">
+  <path fill="#d64c40" stroke="#a53b38" stroke-width="1.3" d="M0 0C-35-16-57-52-30-68C-9-82 14-50 13-21C23-59 58-73 72-44C82-22 49 1 19 9C60 10 76 41 50 58C27 70 3 39-2 19C-9 53-40 73-58 46C-77 16-34 6-14 3C-53 9-76-19-60-43C-40-65-9-39 0 0Z"/>
+  <path fill="#f3a45f" d="M-4 0C-15-24-15-44-11-50C4-30 3-12 4 0C20-24 34-36 52-32C38-15 17-2 11 4C36 7 47 28 37 37C18 27 9 15 3 9C-8 29-30 40-43 33C-32 19-16 11-8 4C-27-4-37-22-35-28C-18-20-10-10-4 0Z"/>
+  <path d="M0 1Q9-6 16-20T32-50" fill="none" stroke="#f8d78a" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#f9da8d"><circle cx="32" cy="-50" r="3.3"/><circle cx="27" cy="-45" r="2.8"/><circle cx="35" cy="-42" r="2.7"/></g>
+  <circle r="7" fill="#853f52"/>
+ </g>
+ <g id="sunflower" stroke="#87523b" stroke-width="1.05" stroke-linejoin="round">
+  <g fill="#f4ba4b"><path id="petal" d="M-8-7Q-29-35-7-49Q13-55 12-29L8-7Z"/>
+   <use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+  </g><circle r="20" fill="#89463b"/><g fill="#f7d58d" stroke="none"><circle cx="-8" cy="-7" r="2.1"/><circle cx="2" cy="-9" r="2"/><circle cx="10" cy="-3" r="2.1"/><circle cx="-11" cy="3" r="2"/><circle cx="0" cy="0" r="2.1"/><circle cx="7" cy="8" r="2"/><circle cx="-4" cy="11" r="2"/></g>
+ </g>
+ <g id="berry" stroke="#b04640" stroke-width="1.1"><circle r="13" fill="#df785f"/><path fill="none" stroke="#f5c69c" stroke-linecap="round" d="M-7-6Q-10-2-8 4"/><path fill="#30735b" stroke="#30735b" d="M-8-10 0-17 8-10 0-12Z"/></g>
+</defs>
+<rect width="420" height="560" fill="#f7ebd2"/>
+<!-- Hand-cut shapes, broad foliage and organic movement. -->
+<path d="M-20 174C34 93 98 99 118 16S245-18 280 51c18 42 39 48 156 12v-91H-20Z" fill="#e1bb74"/>
+<path d="M420 363Q338 341 323 401T207 560H420Z" fill="#e6c47b"/>
+<path d="M-8 489Q90 400 160 458T289 585H-8Z" fill="#e9b9ae"/>
+<!-- large palm and leaf arrangement -->
+<g transform="translate(52 25) rotate(-33) scale(1.35)"><use href="#fern"/></g>
+<g transform="translate(140 -22) rotate(161) scale(1.32)"><use href="#fern"/></g>
+<g transform="translate(359 21) rotate(30) scale(1.15)"><use href="#fern"/></g>
+<g transform="translate(407 214) rotate(104) scale(1.2)"><use href="#fern"/></g>
+<g transform="translate(-2 194) rotate(-74) scale(1.05)"><use href="#fern"/></g>
+<g transform="translate(70 416) rotate(231) scale(1.12)"><use href="#fern"/></g>
+<g transform="translate(237 545) rotate(192) scale(1.2)"><use href="#fern"/></g>
+<g transform="translate(421 516) rotate(143) scale(1.35)"><use href="#fern"/></g>
+<g transform="translate(75 82) rotate(53) scale(.85)" color="#1e6a51"><use href="#leaf"/></g>
+<g transform="translate(259 46) rotate(-33) scale(1.17)" color="#247e55"><use href="#leaf"/></g>
+<g transform="translate(382 115) rotate(40)" color="#4d925b"><use href="#leaf"/></g>
+<g transform="translate(329 370) rotate(-56) scale(.9)" color="#1e6a51"><use href="#leaf"/></g>
+<g transform="translate(156 548) rotate(203) scale(1.08)" color="#4d925b"><use href="#leaf"/></g>
+<g transform="translate(32 386) rotate(20) scale(.74)" color="#23754e"><use href="#leaf"/></g>
+<g transform="translate(248 385) rotate(-17) scale(.84)" color="#70a264"><use href="#leaf"/></g>
+<!-- floral anchors -->
+<g transform="translate(72 125) rotate(-18) scale(.91)"><use href="#bloom"/></g>
+<g transform="translate(333 456) rotate(25) scale(1.08)"><use href="#bloom"/></g>
+<g transform="translate(299 61) rotate(16) scale(.8)"><use href="#sunflower"/></g>
+<g transform="translate(65 460) rotate(-18) scale(.89)"><use href="#sunflower"/></g>
+<g transform="translate(397 274) rotate(35) scale(.58)"><use href="#bloom"/></g>
+<g transform="translate(197 496) rotate(-14)"><use href="#berry"/></g>
+<g transform="translate(220 495) rotate(16) scale(.83)"><use href="#berry"/></g>
+<g transform="translate(206 516) rotate(17) scale(.7)"><use href="#berry"/></g>
+<g transform="translate(367 152) rotate(10)"><use href="#berry"/></g>
+<g transform="translate(388 167) rotate(10) scale(.82)"><use href="#berry"/></g>
+<!-- an original tropical hummingbird in flight -->
+<g transform="translate(203 230) rotate(-9)" stroke="#264b41" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#355b85" stroke-width="1.7" d="M-34 83C-63 93-96 124-116 152C-59 138-18 122 5 88Z"/>
+ <path fill="#226e66" stroke-width="1.6" d="M-19 76C-59 78-106 108-133 104C-102 88-64 57-28 51Z"/>
+ <path fill="#568b99" stroke-width="1.6" d="M-5 76C-21 94-56 106-77 113C-62 91-50 64-35 45Z"/>
+ <path fill="#306b66" stroke-width="1.7" d="M-12 55C-65 25-122-64-113-118C-97-101-58-73-27-58C16-34 36 4 14 42Z"/>
+ <path fill="#73a885" stroke-width="1.6" d="M-13 34C-55 9-100-61-102-102C-71-79-35-55-14-31C9-6 13 9-13 34Z"/>
+ <path fill="none" stroke="#40766d" stroke-width="2" d="M-20 20Q-67-18-94-80M-7 12Q-33-24-64-55M-21 1Q-57-46-76-60"/>
+ <path fill="#1e7163" stroke-width="1.8" d="M-22 36C-21-5 1-30 29-36C54-40 72-21 70 5C68 27 40 36 30 52C13 88-20 112-42 94C-70 70-45 44-22 36Z"/>
+ <path fill="#f2bc62" stroke-width="1.3" d="M9 43C22 23 40 12 62 6C59 26 40 39 30 55C13 88-14 106-31 94C-43 86-25 62 9 43Z"/>
+ <path fill="#e05b4f" stroke-width="1.2" d="M26-24C49-28 65-19 67 0C51 11 41 16 22 17C15 9 16-12 26-24Z"/>
+ <path fill="#3c5071" stroke-width="1.7" d="M70-4Q104-6 135-3L72 4Z"/>
+ <circle cx="51" cy="-8" r="5.3" fill="#f6e8cd" stroke-width="1.1"/><circle cx="52" cy="-8" r="2.9" fill="#203936" stroke="none"/><circle cx="53" cy="-9" r="1" fill="#fff" stroke="none"/>
+ <path fill="#2b876b" stroke-width="1.4" d="M-40 58C-27 21 9 20 24 34C11 63-4 77-37 78Z"/>
+ <path fill="none" stroke="#9ec18c" stroke-width="2" d="M-35 65Q-13 51 9 37M-34 72Q-8 61 9 49M-19 74Q-5 67 3 61"/>
+</g>
+<!-- hand-dotted textile texture; irregular decorative petal and seed marks -->
+<g fill="#9a5143" opacity=".8"><circle cx="42" cy="240" r="2.5"/><circle cx="87" cy="283" r="2.1"/><circle cx="115" cy="344" r="2.8"/><circle cx="292" cy="286" r="2.6"/><circle cx="327" cy="328" r="2"/><circle cx="239" cy="140" r="2.5"/><circle cx="189" cy="88" r="2"/><circle cx="174" cy="367" r="2.6"/><circle cx="269" cy="541" r="2.7"/></g>
+<g stroke="#b47e46" stroke-linecap="round" stroke-width="2" fill="none"><path d="M119 179l8-5m-8 11 10 1M315 186l13 0m-9-7 8-4M83 349l11 5m-5-11 8 0M271 335l6 10m-13-6 2 8M183 434l8-4m-5 10 9 0M239 23l8-6m-2 12 10-1"/></g>
+</svg>
