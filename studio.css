@@ -466,3 +466,16 @@ header h1{font-size:1.55rem;font-weight:650;letter-spacing:-.55px}
  .reference-compact.show-details .grammar-table{display:none}
  .reference-compact.show-details .mobile-table{display:block}
 }
+
+/* Grammar topic navigator, shared with the existing study rows. */
+.grammar-search-label{display:block;font-weight:650;margin:1rem 0 .45rem}
+.grammar-search{display:block;width:100%;margin-bottom:1.2rem}
+.grammar-index-group{margin:1.25rem 0 1.65rem}
+.grammar-index-group .quick-list{margin-top:.65rem}
+.grammar-topic-row[hidden],.grammar-index-group[hidden]{display:none!important}
+.grammar-topic-row{height:auto;min-height:64px;text-align:left}
+.grammar-topic-row strong{white-space:normal;overflow-wrap:anywhere}
+.grammar-lesson-link{margin:.85rem 0}
+.grammar-lesson-link button{text-align:left;white-space:normal;max-width:100%;height:auto;min-height:44px}
+
+.grammar-lesson-link{display:flex;flex-wrap:wrap;gap:.45rem}.grammar-related{margin:.75rem 0 1.25rem}.grammar-related button{white-space:normal;text-align:left;height:auto;min-height:44px;max-width:100%}

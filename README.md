@@ -37,3 +37,24 @@ For the mobile home screen, open the GitHub Pages site in Safari on iPhone/iPad 
 - [DTZ exam information and sample tests](https://www.gast.de/de/forschung-entwicklung/entwicklung/auftraege/deutsch-test-fuer-zuwanderer-dtz/der-dtz-auf-einen-blick)
 - [Hueber learner resources](https://www.hueber.de/reihe/schritt-fuer-schritt/lernen)
 
+
+## Grammar coverage audit (2026-12-26)
+
+Every original mixed grammar question was checked against its teaching topic and every existing concept drill was reviewed; ambiguous prompts were clarified without renumbering historical IDs. The new searchable Grammatik overview groups foundational topics, additional A2–B1 topics and the ten book-aligned chapters. Study questions and completed grammar simulations link to the rule being assessed. The extension includes independently written lessons, examples, tables and recall questions; it is not an authoritative list of future DTZ questions. The DTZ does not have a separate grammar section.
+
+# Additional grammar gaps: source and coverage note
+
+Compared against DTZ Lab's existing `FOUNDATION` (seven sections including both possessive topics) and all ten `LESSONS` (40 sections). The twelve priorities in the companion file complement those existing sections, not replace them. They deliberately expand cases, modal verbs, and pronouns from incidental examples into systematic practical teaching.
+
+The DTZ assesses functional language proficiency at A2–B1, not memorisation of a closed independent grammar exam. The historic DTZ handbook contains a language inventory, but is not a guarantee of any specific question pattern. All explanatory text, examples, tables, and fill-in drills in the JSON are newly authored.
+
+- [BAMF, Deutsch-Test für Zuwanderer, section 8.4 (structures), printed pp. 97–100](https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Integrationskurse/Kurstraeger/Modellsaetze/dtz-handbuch_pdf.pdf?__blob=publicationFile&v=6#page=100). Verified the inventory covering personal pronouns, determiners/indefinites, modal verbs, Konjunktiv II, passive (including modal passive), verb complements/fixed prepositions, da-/wo- compounds, comparison, temporal/local/modal prepositions, negation, W-/yes-no and subordinate questions. Historic reference, not a current question bank.
+- [BAMF, Rahmencurriculum for integration courses](https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Integrationskurse/Kurstraeger/KonzepteLeitfaeden/rahmencurriculum-integrationskurs.pdf?__blob=publicationFile&v=8#page=70). Section E 2.7 distinguishes applied grammar practice, spotting forms and independent exercises. Curriculum prioritises real communicative action.
+- [Goethe-Institut, Deutsch Online A2 grammar overview](https://lernplattform.goethe.de/pluginfile.php/1534638/mod_folder/content/0/DTonlineA2_gesamt_K01-18_GR-RM_Rueckschau_DE.pdf). Verified chapter 13, printed pp. 60–61 covers comparison, local and two-way prepositions, demonstrative pronouns.
+- [Goethe-Institut, Deutsch Online B1 grammar overview](https://lernplattform.goethe.de/pluginfile.php/1499547/mod_folder/content/0/DTonlineB1_GR-RM_Rueckschau_DE.pdf). Verified printed pp. 23 (indirect question), 26–27 (indefinites, verb-preposition complements, da-/wo-forms); pp. after chapter 16 opening cover order of dative/accusative complements.
+- [Goethe-Institut, general German grammar](https://www.goethe.de/ins/de/de/prf/grm.html). Verified pronoun paradigms, auxiliary constructions, comparative/superlative and direct question positions. The general reference is not itself a level-specific syllabus.
+- [VHS-Lernportal, A1–B1 web series](https://www.vhs-lernportal.de/wws/websoap.php). Its published structure and learning-goals list includes questions, verb complements, modal verbs, comparison, passive, passive with modal verbs, as well as many already covered lesson topics.
+- [g.a.s.t., current official DTZ overview and exam structure](https://www.gast.de/de/forschung-entwicklung/entwicklung/auftraege/deutsch-test-fuer-zuwanderer-dtz/der-dtz-auf-einen-blick). Confirms the four tested communicative skills (no separate grammar section), the A2/B1 assessment and official mock materials.
+
+DW search failed due to the site's robots restriction; the accessible primary BAMF, Goethe and VHS material was sufficient. No claim is made to an exhaustive modern grammar checklist or to extraction from inaccessible pages.
+

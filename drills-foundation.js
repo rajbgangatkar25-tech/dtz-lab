@@ -8,7 +8,7 @@ const DRILLS_FOUNDATION = {
     {q:"Ergänze den unbestimmten Artikel: Ich gebe ___ Kind das Buch.",a:"einem",alternatives:[],why:"The recipient of geben is Dativ. Das Kind becomes einem Kind."},
     {q:"Ergänze den Possessivartikel (my): Die Heizung in ___ Wohnung funktioniert nicht.",a:"meiner",alternatives:[],why:"In describes a fixed location here, so use Dativ. The feminine Wohnung takes meiner."},
     {q:"Ergänze den bestimmten Artikel: Morgen gehe ich in ___ Bibliothek.",a:"die",alternatives:[],why:"In shows the destination here and requires Akkusativ. Die Bibliothek stays die."},
-    {q:"Ergänze den bestimmten Artikel: Trotz ___ Regens bin ich zur Arbeit gegangen.",a:"des",alternatives:[],why:"Trotz normally takes Genitiv in formal writing. Masculine der Regen becomes des Regens."},
+    {q:"Ergänze den bestimmten Artikel im Genitiv: Trotz ___ Regens bin ich zur Arbeit gegangen.",a:"des",alternatives:[],why:"Trotz normally takes Genitiv in formal writing. Masculine der Regen becomes des Regens."},
     {q:"Ergänze den bestimmten Artikel: ___ Zug kommt um acht Uhr an.",a:"Der",alternatives:["der"],why:"The Zug performs the action, so it is Nominativ masculine (der)."}
   ],
   "0-1": [
@@ -27,7 +27,7 @@ const DRILLS_FOUNDATION = {
     {q:"Bilde einen Hauptsatz aus den Wörtern: Heute / ich / einen Termin / habe.",a:"Heute habe ich einen Termin.",alternatives:["Heute habe ich einen Termin"],why:"Heute is position 1; the finite verb habe must be in position 2."},
     {q:"Ergänze den Nebensatz in der richtigen Wortstellung: Ich bleibe zu Hause, weil ___ (krank / bin / ich).",a:"ich krank bin",alternatives:[],why:"After weil, put the finite verb bin at the end."},
     {q:"Ergänze den Nebensatz: Ich komme später, weil ___ (ich / muss / arbeiten).",a:"ich arbeiten muss",alternatives:[],why:"The infinitive precedes the finite modal at the end of a subordinate clause."},
-    {q:"Ordne nur die gegebenen Wörter: Deshalb / nicht / ich / morgen / kann / kommen.",a:"Deshalb kann ich morgen nicht kommen.",alternatives:["Deshalb kann ich morgen nicht kommen","Deshalb kann ich nicht morgen kommen.","Deshalb kann ich nicht morgen kommen"],why:"Deshalb occupies position 1, so kann is position 2; the infinitive kommen stays at the end."},
+    {q:"Ordne nur die gegebenen Wörter: Deshalb / nicht / ich / morgen / kann / kommen.",a:"Deshalb kann ich morgen nicht kommen.",alternatives:["Deshalb kann ich morgen nicht kommen","Deshalb kann ich nicht morgen kommen.","Deshalb kann ich nicht morgen kommen"],why:"Deshalb occupies position 1, so kann is position 2; the infinitive kommen stays at the end. Neutral: morgen nicht kommen. Contrastive emphasis on the date: nicht morgen kommen (but perhaps another day)."},
     {q:"Setze das finite Verb an die richtige Stelle: Ich hoffe, dass die Heizung bald wieder ___ (funktionieren).",a:"funktioniert",alternatives:[],why:"Dass sends the finite verb to the end; the singular Heizung takes funktioniert."},
     {q:"Ordne nur diese Wörter: Obwohl ich müde bin, / weiter / ich / lerne.",a:"Obwohl ich müde bin, lerne ich weiter.",alternatives:["Obwohl ich müde bin, lerne ich weiter"],why:"The preceding although-clause occupies position 1, so lerne begins the main clause."},
     {q:"Ergänze nur die fehlenden Wörter; behalte „ich“: Ich fühle mich nicht gut und ___ (ich / habe) Fieber.",a:"ich habe",alternatives:[],why:"Und does not cause inversion: a complete second clause uses subject + verb."},
@@ -329,7 +329,7 @@ const FOUNDATION_TABLES = {
       ["Perfekt · movement/change of state","sein + Partizip II","Der Zug ist angekommen."],
       ["Regular participle","ge- + root + -t","machen → gemacht"],
       ["Irregular participle","often ge- + changed stem + -en","fahren → gefahren"],
-      ["Separable participle","prefix + ge- + participle","aufstehen → aufgestanden"],
+      ["Separable participle","prefix + ge- + stem + ending","aufstehen → aufgestanden"],
       ["Inseparable prefix","no additional ge-","verstehen → verstanden"],
       ["Verbs ending in -ieren","no ge- + -t","studieren → studiert"],
       ["ich","mich (Akk.) / mir (Dat.)","Ich fühle mich gut."],

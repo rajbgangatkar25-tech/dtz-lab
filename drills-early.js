@@ -10,7 +10,7 @@ const DRILLS_EARLY = Object.fromEntries(Object.entries({
 ],
 "1-1":[
 ["Wähle als oder wenn: ___ ich gestern nach Hause kam, klingelte das Telefon.","Als","One particular occasion in the past uses als."],
-["Wähle als oder wenn: ___ ich früher Ferien hatte, besuchte ich oft meine Tante.","Wenn","The repeated past occasions are indicated by oft."],
+["Wähle als oder wenn: Immer ___ ich früher Ferien hatte, besuchte ich meine Tante.","Wenn","The repeated past occasions are indicated by oft."],
 ["Wähle als oder wenn: ___ es morgen regnet, bleiben wir zu Hause.","Wenn","Future condition uses wenn."],
 ["Ergänze das Verb: Als ich ein Kind ___, spielte ich jeden Tag draußen. (sein, Präteritum)","war","The finite verb goes to the end of the als-clause."],
 ["Bringe den zweiten Teil in die richtige Reihenfolge: Als ich zwölf Jahre alt war, ich wohnte in Bonn.","Als ich zwölf Jahre alt war, wohnte ich in Bonn.","The main verb follows the fronted subordinate clause."],
@@ -54,7 +54,7 @@ const DRILLS_EARLY = Object.fromEntries(Object.entries({
 ["Relativpronomen: Die Kinder, ___ die Musik gefällt, tanzen.","denen","Gefallen takes the dative experiencer; plural relative pronoun denen."],
 ["Relativpronomen: Das Kind, ___ ich das Buch gegeben habe, freut sich.","dem","Geben takes a dative recipient, and Kind is neuter."],
 ["Korrigiere: Die Freunde, die ich zugehört habe, waren sehr nett.","Die Freunde, denen ich zugehört habe, waren sehr nett.","Zuhören requires dative; plural relative pronoun denen."],
-["Verbinde zu einem Satz: Die Nachbarin ist freundlich. Ich habe ihr geholfen.","Die Nachbarin, der ich geholfen habe, ist freundlich.","Feminine dative relative pronoun der; put habe last."]
+["Verbinde zu einem Satz; behalte den ersten Satz als Hauptsatz: Die Nachbarin ist freundlich. Ich habe ihr geholfen.","Die Nachbarin, der ich geholfen habe, ist freundlich.","Feminine dative relative pronoun der; put habe last."]
 ],
 "2-3":[
 ["Wähle das passende Verb: Mir ___ die neuen Filme. (gefallen, Präsens)","gefallen","The plural Filme is the subject; mir is dative."],
@@ -92,7 +92,7 @@ const DRILLS_EARLY = Object.fromEntries(Object.entries({
 "3-3":[
 ["Lies: Die Praxis ist heute erst ab 14 Uhr geöffnet. Wann öffnet die Praxis? Nur Ziffern eingeben.","14","Erst ab tells you the time at which it starts."],
 ["Lies: Bringen Sie den Antrag spätestens Montag mit. Was ist der letzte Tag? (Deutsch)","Montag","Spätestens sets the final accepted day."],
-["Lies: Der Termin um neun Uhr ist belegt; um elf Uhr wäre etwas frei. Welche Uhrzeit ist frei? Nur Ziffern.","11","Nine is unavailable; eleven is offered."],
+["Lies: Der Termin um neun Uhr ist belegt; um elf Uhr wäre etwas frei. Welche Uhrzeit ist frei? (z. B. 8 oder 8:00)","11","Nine is unavailable; eleven is offered.",["11:00"]],
 ["Lies: Bitte bleiben Sie draußen, bis Sie aufgerufen werden. Wo soll man warten? Nur das Adverb.","draußen","Bis supplies the endpoint, not a change to the requested place."],
 ["Ergänze: Sie müssen Ihre Versicherungskarte ___. (bring along, use mitbringen)","mitbringen","Müssen takes the infinitive without zu."],
 ["Korrigiere: Morgen ich habe um elf Uhr einen Termin.","Morgen habe ich um elf Uhr einen Termin.","The time expression occupies position one."]
@@ -124,7 +124,7 @@ const DRILLS_EARLY = Object.fromEntries(Object.entries({
 "4-3":[
 ["Lies: Ein Führerschein ist zwingend erforderlich. Ist er Pflicht? Antworte mit ja oder nein.","Ja","Zwingend erforderlich means strictly required."],
 ["Lies: Erfahrung ist von Vorteil, aber nicht erforderlich. Ist Erfahrung Pflicht? Antworte mit ja oder nein.","Nein","Von Vorteil means helpful; nicht erforderlich explicitly says optional."],
-["Lies: Arbeitszeit: Montag bis Freitag, 20 Stunden pro Woche. Vollzeit oder Teilzeit? Nur den Begriff.","Teilzeit","20 hours per week is typically part-time; the text specifies weekly hours."],
+["Lies: Arbeitszeit: Montag bis Freitag, 20 Stunden pro Woche (halbe Stelle). Vollzeit oder Teilzeit? Nur den Begriff.","Teilzeit","Halbe Stelle explicitly indicates part-time work."],
 ["Lies: Vertrag zunächst für zwölf Monate. Welcher Begriff passt? befristet/unbefristet","befristet","Twelve months is a fixed duration."],
 ["Ergänze: Bewerbungen können bis Freitag ___ werden. (einreichen; participle)","eingereicht","Passive uses the participle with werden; einreichen is separable."],
 ["Übersetze mit dem Infinitiv vereinbaren: I would like to arrange an interview.","Ich möchte ein Vorstellungsgespräch vereinbaren.","Möchte takes a bare infinitive; das Vorstellungsgespräch is neuter.",["Ich würde gerne ein Vorstellungsgespräch vereinbaren."]]
@@ -149,14 +149,14 @@ const DRILLS_EARLY = Object.fromEntries(Object.entries({
 ["Ergänze den Infinitiv mit zu: Er ist gegangen, ohne sich ___. (verabschieden)","zu verabschieden","Same subject; ohne introduces an infinitive clause."],
 ["Ergänze den Infinitiv mit zu: Statt lange ___, rief ich an. (warten)","zu warten","Statt takes zu + infinitive here."],
 ["Ergänze den Infinitiv mit zu: Sie ging ins Bett, ohne den Computer ___. (ausschalten)","auszuschalten","Insert zu into the separable verb ausschalten."],
-["Wähle ohne oder statt: Ich gehe lieber zu Fuß, ___ den Bus zu nehmen.","statt","Walking is the alternative chosen instead of the bus."],
+["Wähle ohne oder statt: Ich gehe lieber zu Fuß, ___ den Bus zu nehmen. (instead of)","statt","Walking is the alternative chosen instead of the bus."],
 ["Korrigiere: Statt ich lange warte, rufe ich an. (use same-subject infinitive)","Statt lange zu warten, rufe ich an.","Statt...zu is more concise with a shared subject."],
 ["Übersetze mit ohne...zu: He left without paying.","Er ging, ohne zu bezahlen.","The two actions share a single subject.",["Er ist gegangen, ohne zu bezahlen.","Er ging weg, ohne zu bezahlen."]]
 ],
 "5-3":[
-["Ergänze Artikel und Adjektivendung: Ich habe ___ kaputt___ Fernseher erhalten. (ein; give only both completed words separated by a space)","einen kaputten","Fernseher is masculine accusative, so both ein and the adjective change."],
-["Ergänze das Adjektiv: Ich habe eine defekt___ Lampe erhalten.","e","Feminine accusative after eine takes -e."],
-["Ergänze das Adjektiv: Ich bin mit dem neu___ Gerät unzufrieden.","en","Dative after dem takes weak -en."],
+["Ergänze den vollständigen Artikel und das vollständige Adjektiv (ein, kaputt): Ich habe ___ ___ Fernseher erhalten.","einen kaputten","Fernseher is masculine accusative, so both ein and the adjective change."],
+["Ergänze nur die Adjektivendung: Ich habe eine defekt___ Lampe erhalten.","e","Feminine accusative after eine takes -e."],
+["Ergänze nur die Adjektivendung: Ich bin mit dem neu___ Gerät unzufrieden.","en","Dative after dem takes weak -en."],
 ["Ergänze das Personalpronomen im Dativ: Könnten Sie ___ bitte einen Ersatz schicken? (me)","mir","The recipient of schicken is dative."],
 ["Korrigiere: Ich habe gestern einen neuen Handy gekauft.","Ich habe gestern ein neues Handy gekauft.","Handy is neuter accusative; indefinite article ein, adjective -es."],
 ["Übersetze mit erstatten: Please refund the purchase price to me. (höflich: Sie)","Bitte erstatten Sie mir den Kaufpreis.","Formal imperative; dative recipient mir, masculine accusative den Kaufpreis.",["Erstatten Sie mir bitte den Kaufpreis.","Könnten Sie mir bitte den Kaufpreis erstatten?"]]

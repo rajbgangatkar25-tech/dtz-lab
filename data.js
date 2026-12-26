@@ -214,7 +214,7 @@ const GRAMMAR_RAW=`
 0|Agreement|Die neue Kollegin ___ uns bei der Aufgabe.|hilft|helfen|helfe|Third person singular: sie hilft.
 0|Akkusativ|Ich möchte ___ Job finden.|einen guten|eine gute|ein guter|Der Job is a masculine direct object: einen guten.
 0|Akkusativ|Ich kaufe ___ Handy.|ein neues|einen neuen|das neues|Neuter accusative: ein neues Handy.
-0|Akkusativ|Wann kommt ___ Film heraus?|der neue|den neuen|das neue|The film is the subject, so nominative.
+0|Nominativ|Wann kommt ___ Film heraus?|der neue|den neuen|das neue|The film is the subject, so nominative.
 0|Dativ|Ich nehme ___ Deutschkurs teil.|am|zum|den|teilnehmen an + dative: an dem = am.
 0|Dativ|Ich brauche Hilfe von ___.|ihm|ihn|er|Von always takes dative.
 0|Dativ|Ich schreibe ___ Vermieter eine E-Mail.|meinem|meinen|meiner|The recipient takes dative; der Vermieter → meinem Vermieter.
@@ -225,7 +225,7 @@ const GRAMMAR_RAW=`
 0|Perfekt|Leider habe ich die Nachricht nicht ___.|verstanden|verstehen|geverstanden|Inseparable ver- has no additional ge-.
 0|Perfekt|Der Zug ___ um acht angekommen.|ist|hat|wird|Ankommen uses sein in the perfect.
 0|Reflexive verbs|Deshalb fühle ich ___ nicht gut.|mich|mir|ich|Sich fühlen uses accusative reflexive mich.
-0|Reflexive verbs|Wir treffen ___ am Bahnhof.|uns|euch|sich|Wir corresponds to uns.
+0|Reflexive verbs|Ergänze das Reflexivpronomen: Wir treffen ___ am Bahnhof.|uns|euch|sich|Wir corresponds to uns.
 0|Time & prepositions|Ich weiß nicht, ___ ich zurückkomme.|wann|wenn|als|Wann is used for indirect questions about time.
 0|Time & prepositions|Ich habe ___ Nacht schlecht geschlafen.|letzte|am letzte|letzten|Use the accusative time expression letzte Nacht, without am.
 1|Präteritum|Gestern ___ ich krank.|war|bin|wäre|Past state: ich war.
@@ -238,12 +238,12 @@ const GRAMMAR_RAW=`
 2|Relative clauses|Das ist der Mann, ___ ich geholfen habe.|dem|den|der|Helfen requires dative.
 3|Genitiv|Die Untersuchung ___ Patienten dauert zehn Minuten.|des|dem|den|Genitive masculine: des Patienten.
 3|Genitiv|Wegen ___ starken Erkältung bleibt sie zu Hause.|einer|eine|einen|Wegen + genitive in formal writing; feminine einer.
-3|Advice|Du ___ mehr Wasser trinken.|solltest|sollt|sollten|Du solltest is advice in Konjunktiv II.
+3|Advice|Gib einen Rat (sollen, Konjunktiv II): Du ___ mehr Wasser trinken.|solltest|sollt|sollten|Du solltest is advice in Konjunktiv II.
 3|Reflexive verbs|Ich muss ___ erholen.|mich|mir|sich|Sich erholen requires mich with ich.
 4|Infinitiv mit zu|Ich versuche, eine Stelle ___.|zu finden|finden zu|finde|Versuchen + zu-infinitive.
 4|Infinitiv mit zu|Ich habe vor, die Unterlagen ___.|einzureichen|zu einreichen|einreichen zu|For separable einreichen, insert zu between prefix and root.
 4|während + Genitiv|Während ___ Gesprächs blieb ich ruhig.|des|dem|den|Während + genitive in formal writing.
-4|Cases|Ich bewerbe mich ___ eine Stelle.|um|für|an|Sich bewerben um + accusative.
+4|Cases|Ich bewerbe mich ___ eine Stelle.|um|bei|an|Sich bewerben um + accusative.
 5|um … zu|Ich rufe an, ___ einen Termin zu vereinbaren.|um|damit|weil|Same subject and purpose: um … zu.
 5|damit|Ich erkläre die Regel, ___ du sie verstehst.|damit|um|ohne|Different subjects: damit + full subordinate clause.
 5|ohne … zu|Er ging, ohne etwas ___.|zu sagen|sagen zu|sagte|Ohne … zu + infinitive.
@@ -256,16 +256,16 @@ const GRAMMAR_RAW=`
 7|Prepositional relative|Das ist der Kollege, mit ___ ich arbeite.|dem|den|der|Mit + relative pronoun dative masculine.
 7|n-Deklination|Ich habe mit einem ___ gesprochen.|Kollegen|Kollege|Kolleges|Der Kollege takes -n in oblique singular cases.
 7|n-Deklination|Ich sehe einen ___.|Studenten|Student|Students|Der Student takes -en in accusative singular.
-8|bevor|___ ich die App öffne, stelle ich eine Verbindung her.|Bevor|Nachdem|Als ob|Bevor introduces an earlier preparation relative to opening the app.
+8|bevor|Zuerst stelle ich eine Verbindung her, dann öffne ich die App. ___ ich die App öffne, stelle ich eine Verbindung her.|Bevor|Nachdem|Als ob|The connection comes first; bevor introduces the later action, opening the app.
 8|nachdem|Nachdem ich die Datei gespeichert hatte, ___ ich den Computer aus.|schaltete|schalte ich|ausgeschaltet|Main clause: finite verb immediately after the comma.
 8|während|Während ich arbeite, ___ mein Handy ausgeschaltet.|bleibt|mein Handy bleibt|bleiben|Während-clause takes first position.
-8|als ob|Er tut so, als ob er alles ___ .|wüsste|weiß er|wissen|Als ob often uses Konjunktiv II for an unreal comparison.
+8|als ob|Er tut so, als ob er alles ___.|wüsste|weiß er|wissen|Als ob often uses Konjunktiv II for an unreal comparison; the finite verb stands last. The indicative can be possible in other contexts of genuine uncertainty.
 9|Paired connectors|Das Gerät ist sowohl praktisch ___ günstig.|als auch|oder|sondern|Sowohl … als auch.
 9|Paired connectors|Ich trinke weder Kaffee ___ Tee.|noch|oder|auch|Weder … noch.
 9|Participial adjective|Die ___ Kosten sind ein Problem.|steigenden|steigen|gestiegenen sind|Partizip I as adjective: steigend + plural adjective ending.
 9|Relative wo/was|Das ist alles, ___ ich wissen möchte.|was|wo|der|After alles, use relative was.
 10|da|Da ich morgen arbeite, ___ ich nicht kommen.|kann|ich kann|können|Da is like weil; subordinate clause first, main verb second.
-10|Futur I|Ich ___ morgen früher aufstehen.|werde|wurde|würde|Futur I: werden + infinitive.
+10|Futur I|Ergänze das Futur I: Ich ___ morgen früher aufstehen.|werde|wurde|würde|Futur I: werden + infinitive.
 10|Futur I|Nächsten Monat ___ ich einen neuen Kurs.|beginne|begonnen|beginnen ich|Present with a clear future time is also natural.
 10|Polite request|___ Sie mir bitte helfen?|Könnten|Könntest|Kannst|Formal polite request: Könnten Sie.
 `;
