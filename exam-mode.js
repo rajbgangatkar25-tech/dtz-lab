@@ -83,12 +83,12 @@ function examFinalize(reason='submitted',s=state.examSession){
   s.correct=examCorrectCount(s);s.answered=examAnswerCount(s);
   state.examHistory=state.examHistory||[];
   if(!state.examHistory.some(r=>r.id===s.id)){
-    state.examHistory.unshift({id:s.id,kind:s.kind,score:s.correct,count:s.items.length,answered:s.answered,finishedAt:s.finishedAt,startedAt:s.startedAt,reason:s.reason});
+    state.examHistory.unshift({id:s.id,kind:s.kind,...(s.mockSet?{mockSet:s.mockSet}:{}),score:s.correct,count:s.items.length,answered:s.answered,finishedAt:s.finishedAt,startedAt:s.startedAt,reason:s.reason});
     state.examHistory=state.examHistory.slice(0,60);
   }
   if(s.kind==='reading'||s.kind==='listening'){
     state.examScoreInputs=state.examScoreInputs||{};
-    state.examScoreInputs[s.kind]=String(s.correct)
+    state.examScoreInputs[s.kind]=String(s.correct);if(s.mockSet){const other=s.kind==='listening'?'reading':'listening';const matching=state.examHistory.find(r=>r.kind===other&&r.mockSet===s.mockSet);state.examScoreInputs[other]=matching?String(matching.score):'';state.examScoreInputs.mockSet=s.mockSet;state.examScoreInputs.mode='points'}else delete state.examScoreInputs.mockSet
   }
   save();examLogResults(s);return s
 }
@@ -98,47 +98,50 @@ function examCheck(){
   if(examValidSession(s)&&s.status==='finished')examLogResults(s);
   return examValidSession(s)?s:null
 }
-function examStart(kind){
+function examSpeakingInProgress(){const x=typeof productiveSpeakingStatus==='function'?productiveSpeakingStatus():null;return x?.status==='active'&&Object.values(x.parts||{}).some(p=>Number.isFinite(p?.deadline))}
+function examStart(kind,setNumber){
   if(!EXAM_CONFIG[kind])return;
   const previous=examCheck();
   if(typeof productiveWritingStatus==='function'&&productiveWritingStatus()?.status==='active'){notify('Setze zuerst die laufende Schreibprüfung fort.');setPage('examwriting');return;}
-  if(typeof productiveSpeakingStatus==='function'&&productiveSpeakingStatus()?.status==='active'){notify('Setze zuerst die laufende Sprechübung fort.');setPage('examspeaking');return;}
+  if(examSpeakingInProgress()){notify('Setze zuerst die laufende Sprechübung fort.');setPage('examspeaking');return;}
   if(examActive(previous)){notify('Ein Test läuft bereits. Setze ihn fort oder gib ihn ab.');setPage('exam');return}
-  const conf=EXAM_CONFIG[kind],items=examSelectItems(kind,conf.count);
+  const conf=EXAM_CONFIG[kind],fixed=Number(setNumber)||0,items=fixed&&['listening','reading'].includes(kind)?mockItems(kind,fixed):examSelectItems(kind,conf.count);
   if(items.length!==conf.count){notify('Nicht genug unterschiedliche Aufgaben für diesen Test.');return}
   examStopAudio();examRuntimeNotice='';
   const now=Date.now();
   state.examSession={
     version:1,id:'exam-'+kind+'-'+now+'-'+Math.random().toString(36).slice(2,8),
-    kind,status:'active',startedAt:now,deadline:now+conf.minutes*60*1000,
+    kind,...(fixed?{mockSet:fixed}:{}),status:'active',startedAt:now,deadline:now+conf.minutes*60*1000,
     items,index:0,answers:{},plays:{},logged:{}
   };
   save();setPage('exam')
 }
+function examQuestionGroup(s,i=s.index){return s.mockSet?mockGroup(s.items,i,s.kind):[i]}
+function examClipAnchor(s,i=s.index){return examQuestionGroup(s,i)[0]}
 function examMove(n){
   const s=examCheck();
   if(!examActive(s)){render();return}
   if(!Number.isInteger(n)||n<0||n>=s.items.length)return;
-  if(n!==s.index){examStopAudio();examRuntimeNotice='';s.index=n;save();render()}
+  if(n!==s.index){if(examClipAnchor(s,n)!==examClipAnchor(s,s.index)){examStopAudio();examRuntimeNotice=''}s.index=n;save();render()}
 }
-function examChoose(n){
+function examChoose(n,itemIndex){
   const s=examCheck();
   if(!examActive(s)){render();return}
-  const q=s.items[s.index];if(!Number.isInteger(n)||q.options[n]===undefined)return;
-  s.answers[s.index]=q.options[n];save();render()
+  const i=Number.isInteger(itemIndex)&&examQuestionGroup(s).includes(itemIndex)?itemIndex:s.index;const q=s.items[i];if(!Number.isInteger(n)||q.options[n]===undefined)return;
+  s.answers[i]=q.options[n];save();render()
 }
-function examClearAnswer(){
+function examClearAnswer(itemIndex){
   const s=examCheck();if(!examActive(s)){render();return}
-  delete s.answers[s.index];save();render()
+  const i=Number.isInteger(itemIndex)&&examQuestionGroup(s).includes(itemIndex)?itemIndex:s.index;delete s.answers[i];save();render()
 }
 function examPlay(){
   const s=examCheck();
   if(!examActive(s)||s.kind!=='listening'){render();return}
-  const i=s.index,id=s.id,q=s.items[i],key=id+'-'+i;
+  const i=examClipAnchor(s),id=s.id,q=s.items[i],key=id+'-'+i;
   // Official DTZ: one hearing. There is no pause, replay, seek or playback control.
   if((s.plays[i]||0)>=1)return;
   examStopAudio();examAudioKey=key;examAudioState='playing';examRuntimeNotice='';
-  const audio=new Audio('audio/'+encodeURIComponent(q.id)+'.mp3');
+  const audio=new Audio(s.mockSet?mockAudioPath(q):'audio/'+encodeURIComponent(q.id)+'.mp3');
   examAudio=audio;s.plays[i]=(s.plays[i]||0)+1;save();
   const same=()=>examActive(state.examSession)&&state.examSession.id===id&&examAudio===audio;
   let actuallyPlaying=false,failed=false;
@@ -197,13 +200,13 @@ function examCleanup(nextPage){
 }
 function examButton(text,action,attrs='',cls='primary'){return '<button type="button" class="'+cls+'" data-exam="'+action+'" '+attrs+'>'+text+'</button>'}
 function examHubView(){
-  const s=examCheck(),active=examActive(s),history=state.examHistory||[],written=typeof productiveWritingStatus==='function'?productiveWritingStatus():null,writingActive=written?.status==='active',speakingActive=typeof productiveSpeakingStatus==='function'&&productiveSpeakingStatus()?.status==='active',busy=active||writingActive||speakingActive;
+  const s=examCheck(),active=examActive(s),history=state.examHistory||[],written=typeof productiveWritingStatus==='function'?productiveWritingStatus():null,writingActive=written?.status==='active',speakingActive=examSpeakingInProgress(),busy=active||writingActive||speakingActive;
   const card=(kind,c)=>'<article class="exam-card exam-card-'+kind+'"><span class="exam-card-number">'+c.number+'</span><h3>'+c.label+'</h3><span class="exam-subtitle">'+c.subtitle+'</span><p>'+c.desc+'</p><div class="exam-card-actions">'+examButton('Prüfung starten','start','data-kind="'+kind+'" '+(busy?'disabled':''))+'<button type="button" class="ghost" data-go="'+kind+'" data-unit="all" '+(busy?'disabled':'')+'>Üben</button></div></article>';
   return '<div class="exam-hub"><section class="exam-intro"><div class="exam-kicker">DEUTSCH · A2–B1</div><h2>Prüfungsmodus</h2><p>Trainiere mit Zeitlimit und ohne Hilfe. Lösungen erscheinen erst nach der Abgabe.</p><p lang="en" class="exam-fine">Original practice questions, not official DTZ papers. Counts and time limits mirror the test, but the question mix and listening delivery are a training simulation.</p></section>'+
     (active?'<section class="exam-resume"><div><strong>'+esc(EXAM_CONFIG[s.kind].label)+' läuft bereits</strong><p>'+examAnswerCount(s)+'/'+s.items.length+' beantwortet · <span id="examCountdown">'+examClockText(examTimeLeft(s))+'</span> verbleibend</p><p lang="en" class="small">The countdown continues even outside the test or after closing the page.</p></div>'+examButton('Fortsetzen','resume')+'</section>':'')+
     (writingActive?'<section class="exam-resume"><div><strong>Schreiben läuft bereits</strong><p>Die Zeit läuft weiter. Setze deine Schreibprüfung fort.</p></div><button class="primary" data-go="examwriting">Fortsetzen</button></section>':'')+(speakingActive?'<section class="exam-resume"><div><strong>Sprechen läuft bereits</strong><p>Setze deine Sprechübung fort.</p></div><button class="primary" data-go="examspeaking">Fortsetzen</button></section>':'')+
     (!busy&&s?.status==='finished'?'<section class="exam-resume"><div><strong>Letzter Test: '+esc(EXAM_CONFIG[s.kind].label)+'</strong><p>'+s.correct+'/'+s.items.length+' Punkte · '+(s.reason==='elapsed'?'Zeit abgelaufen':'abgegeben')+'</p></div>'+examButton('Ergebnis ansehen','resume','','secondary')+'</section>':'')+
-    '<div class="exam-grid">'+card('listening',EXAM_CONFIG.listening)+card('reading',EXAM_CONFIG.reading)+
+    '<div class="mock-set-entry"><div><h3>8 vollständige DTZ-Übungssätze</h3><p>Hören: 20 Aufgaben · Lesen: 25 Aufgaben je Satz</p></div><button class="primary" data-go="examsets">Sätze öffnen</button></div><div class="exam-grid">'+card('listening',{...EXAM_CONFIG.listening,label:'Hören · Einzelaufgaben',desc:'Zufällige Einzelaufgaben aus dem bisherigen Übungsbestand.'})+card('reading',{...EXAM_CONFIG.reading,label:'Lesen · Einzelaufgaben',desc:'Zufällige Einzelaufgaben aus dem bisherigen Übungsbestand.'})+
     '<article class="exam-card exam-card-writing"><span class="exam-card-number">03</span><h3>Schreiben</h3><span class="exam-subtitle">1 Aufgabe · 30 Minuten</span><p>Wähle einen Brief, bearbeite alle vier Punkte und prüfe deinen Text nach der Abgabe.</p><div class="exam-card-actions"><button type="button" class="primary" data-go="examwriting" '+(busy&&!writingActive?'disabled':'')+'>'+(writingActive?'Prüfung fortsetzen':'Prüfung starten')+'</button><button type="button" class="ghost" data-go="writing" data-unit="all" '+(busy?'disabled':'')+'>Üben</button></div></article>'+
     '<article class="exam-card exam-card-speaking"><span class="exam-card-number">04</span><h3>Sprechen</h3><span class="exam-subtitle">3 Teile · Solo-Training</span><p>Vorstellen, Beschreiben und Planen. Eigene Teilzeitlimits; die offizielle Partnerprüfung dauert etwa 16 Minuten.</p><div class="exam-card-actions"><button type="button" class="primary" data-go="examspeaking" '+(busy&&!speakingActive?'disabled':'')+'>'+(speakingActive?'Prüfung fortsetzen':'Prüfung starten')+'</button><button type="button" class="ghost" data-go="speaking" data-unit="all" '+(busy?'disabled':'')+'>Üben</button></div></article>'+
     card('grammar',EXAM_CONFIG.grammar)+'</div>'+(busy?'':examScoreView())+
@@ -214,23 +217,22 @@ function examSessionView(){
   if(!s)return '<div class="panel exam-empty"><h2>Kein Test gestartet</h2><p>Wähle zuerst einen Prüfungsteil.</p>'+examButton('Zur Prüfungsübersicht','hub')+'</div>';
   if(s.status==='finished')return examResultsView(s);
   if(!examActive(s))return '<div class="panel exam-empty"><h2>Kein laufender Test</h2>'+examButton('Zur Prüfungsübersicht','hub')+'</div>';
-  const i=Math.max(0,Math.min(s.items.length-1,Number(s.index)||0)),q=s.items[i],answered=examAnswerCount(s),conf=EXAM_CONFIG[s.kind],key=s.id+'-'+i,played=(s.plays[i]||0)>=1;
+  const i=Math.max(0,Math.min(s.items.length-1,Number(s.index)||0)),q=s.items[i],group=examQuestionGroup(s,i),anchor=group[0],last=group[group.length-1],answered=examAnswerCount(s),conf=EXAM_CONFIG[s.kind],key=s.id+'-'+anchor,played=(s.plays[anchor]||0)>=1;
   let audio='';
   if(s.kind==='listening'){
     let status=examAudioKey===key&&examAudioState==='playing'?'Wiedergabe läuft …':played?'Einmal abgespielt.':'Aufnahme noch nicht abgespielt.';
-    audio='<div class="exam-audio-panel"><div><span class="exam-kicker">HÖRVERSTEHEN</span><h3>Aufnahme</h3><p role="status">'+status+'</p></div>'+examButton(played?'Bereits abgespielt':'▶ Jetzt anhören','play',played?'disabled':'','secondary')+'</div><p class="exam-fine" lang="en">One attempt only. There are no playback controls or transcript until you submit. Moving to another question stops this recording.</p>'+(examRuntimeNotice?'<p role="alert" class="exam-audio-error">'+esc(examRuntimeNotice)+'</p>':'')
+    audio='<div class="exam-audio-panel"><div><span class="exam-kicker">HÖRVERSTEHEN</span><h3>Aufnahme</h3><p role="status">'+status+'</p></div>'+examButton(played?'Bereits abgespielt':'▶ Jetzt anhören','play',played?'disabled':'','secondary')+'</div><p class="exam-fine" lang="en">One attempt per recording, including both questions of a conversation. There are no playback controls or transcript until you submit. Moving to another recording stops playback.</p>'+(examRuntimeNotice?'<p role="alert" class="exam-audio-error">'+esc(examRuntimeNotice)+'</p>':'')
   }
-  const options=q.options.map((a,n)=>'<button type="button" aria-pressed="'+(s.answers[i]===a)+'" class="exam-option '+(s.answers[i]===a?'selected':'')+'" data-exam="answer" data-index="'+n+'"><span class="exam-option-letter">'+String.fromCharCode(65+n)+'</span><span>'+esc(a)+'</span></button>').join('');
-  return '<section class="exam-session"><div class="exam-session-top"><div><span class="exam-kicker">PRÜFUNGSMODUS · '+esc(conf.label.toUpperCase())+'</span><h2>Aufgabe '+(i+1)+' von '+s.items.length+'</h2><p>'+answered+' beantwortet</p></div><div class="exam-timer"><span>VERBLEIBEND</span><strong id="examCountdown" class="'+(examTimeLeft(s)<=60?'urgent':'')+'">'+examClockText(examTimeLeft(s))+'</strong></div></div><div class="exam-track" aria-label="'+answered+' von '+s.items.length+' beantwortet"><i style="width:'+(answered/s.items.length*100)+'%"></i></div>'+
-    '<div class="exam-question-layout"><article class="exam-question-card"><div class="exam-question-meta"><span>'+esc(unitName(q.u))+'</span><span>'+esc(s.kind==='grammar'?q.tag:conf.label)+'</span></div>'+
-    (s.kind==='reading'&&q.text?'<div class="exam-passage" lang="de">'+esc(q.text)+'</div>':'')+audio+
-    '<h3 class="exam-question-text" lang="de">'+esc(q.q)+'</h3><div class="exam-options" role="group" aria-label="Antwort auswählen">'+options+'</div>'+
-    (s.answers[i]!==undefined?examButton('Antwort entfernen','clear','','text-btn'):'')+
-    '<div class="exam-question-actions">'+examButton('‹ Zurück','previous',i===0?'disabled':'','ghost')+examButton(i===s.items.length-1?'Zur Abgabe':'Weiter ›',i===s.items.length-1?'review':'next','','primary')+'</div></article><aside class="exam-navigation"><h3>Aufgabenübersicht</h3><div class="exam-jump-grid">'+s.items.map((it,n)=>'<button type="button" class="exam-jump '+(s.answers[n]!==undefined?'answered ':'')+(n===i?'current':'')+'" '+(n===i?'aria-current="true"':'')+' data-exam="jump" data-index="'+n+'" aria-label="Aufgabe '+(n+1)+(s.answers[n]!==undefined?', beantwortet':', offen')+'">'+(n+1)+'</button>').join('')+'</div><p class="exam-fine">● beantwortet · ○ offen</p>'+examButton('Endgültig abgeben','submit','','primary')+'<p class="exam-fine" lang="en">No feedback before submission. The timer never pauses, even if you leave or reload.</p>'+examButton('Zur Übersicht','hub','','text-btn')+'</aside></div></section>'
+  const questionMarkup=(item,j)=>'<section class="'+(s.mockSet?'exam-fixed-question':'')+'">'+(s.mockSet?'<div class="mock-q-number">AUFGABE '+item.number+'</div>':'')+'<h3 class="exam-question-text" lang="de">'+esc(item.q)+'</h3><div class="exam-options '+(s.mockSet&&s.kind==='reading'&&item.part===2?'mock-match-options':'')+'" role="group" aria-label="Antwort auswählen">'+item.options.map((a,n)=>'<button type="button" aria-pressed="'+(s.answers[j]===a)+'" class="exam-option '+(s.answers[j]===a?'selected':'')+'" data-exam="answer" data-index="'+n+'" data-item="'+j+'">'+(s.mockSet?(mockOptionLabel(item,n,s.kind)?'<span class="exam-option-letter">'+mockOptionLabel(item,n,s.kind)+'</span>':''):'<span class="exam-option-letter">'+String.fromCharCode(65+n)+'</span>')+'<span>'+esc(a)+'</span></button>').join('')+'</div>'+(s.answers[j]!==undefined?examButton('Antwort entfernen','clear','data-item="'+j+'"','text-btn'):'')+'</section>';
+  return '<section class="exam-session"><div class="exam-session-top"><div><span class="exam-kicker">PRÜFUNGSMODUS · '+esc(conf.label.toUpperCase())+(s.mockSet?' · SATZ '+s.mockSet:'')+'</span><h2>'+(s.mockSet?'Teil '+q.part+' · Aufgabe '+s.items[anchor].number+(last!==anchor?'–'+s.items[last].number:''): 'Aufgabe '+(i+1)+' von '+s.items.length)+'</h2><p>'+answered+' beantwortet</p></div><div class="exam-timer"><span>VERBLEIBEND</span><strong id="examCountdown" class="'+(examTimeLeft(s)<=60?'urgent':'')+'">'+examClockText(examTimeLeft(s))+'</strong></div></div><div class="exam-track" aria-label="'+answered+' von '+s.items.length+' beantwortet"><i style="width:'+(answered/s.items.length*100)+'%"></i></div>'+
+    '<div class="exam-question-layout"><article class="exam-question-card"><div class="exam-question-meta"><span>'+esc(unitName(q.u))+'</span><span>'+esc(s.mockSet?(MOCK_PARTS[s.kind]?.[q.part]||q.tag):(s.kind==='grammar'?q.tag:conf.label))+'</span></div>'+
+    (s.kind==='reading'&&q.text?'<div class="exam-passage mock-passage" lang="de">'+esc(q.text)+'</div>':'')+audio+
+    group.map(j=>questionMarkup(s.items[j],j)).join('')+
+    '<div class="exam-question-actions">'+examButton('‹ Zurück','previous',anchor===0?'disabled':'','ghost')+examButton(last===s.items.length-1?'Zur Abgabe':'Weiter ›',last===s.items.length-1?'review':'next','','primary')+'</div></article><aside class="exam-navigation"><h3>Aufgabenübersicht</h3><div class="exam-jump-grid">'+s.items.map((it,n)=>'<button type="button" class="exam-jump '+(s.answers[n]!==undefined?'answered ':'')+(group.includes(n)?'current':'')+'" '+(n===i?'aria-current="true"':'')+' data-exam="jump" data-index="'+n+'" aria-label="Aufgabe '+(it.number||n+1)+(s.answers[n]!==undefined?', beantwortet':', offen')+'">'+(it.number||n+1)+'</button>').join('')+'</div><p class="exam-fine">● beantwortet · ○ offen</p>'+examButton('Endgültig abgeben','submit','','primary')+'<p class="exam-fine" lang="en">No feedback before submission. The timer never pauses, even if you leave or reload.</p>'+examButton('Zur Übersicht',s.mockSet?'sets-hub':'hub','','text-btn')+'</aside></div></section>'
 }
 function examResultsView(s){
   const conf=EXAM_CONFIG[s.kind],correct=examCorrectCount(s),answered=examAnswerCount(s),pct=Math.round(correct/s.items.length*100),elapsed=Math.max(0,Math.round((s.finishedAt-s.startedAt)/1000));
-  return '<section class="exam-results"><div class="exam-result-hero"><div><span class="exam-kicker">'+esc(conf.label.toUpperCase())+' · ABGESCHLOSSEN</span><h2>'+correct+' / '+s.items.length+' Punkte</h2><p>'+pct+'% richtig · '+answered+' beantwortet · '+examClockText(elapsed)+' gebraucht'+(s.reason==='elapsed'?' · Zeit abgelaufen':'')+'</p><p class="exam-fine" lang="en">'+(s.kind==='grammar'?'Grammar is supplementary training, not a DTZ component.':'The official receptive score combines listening and reading out of 45. This result alone does not determine your level.')+'</p></div><div class="exam-result-ring" style="--pct:'+pct+'%"><strong>'+pct+'%</strong><span>richtig</span></div></div><div class="exam-results-toolbar">'+examButton('Zur Prüfungsübersicht','hub')+examButton('Neue Prüfung starten','start','data-kind="'+s.kind+'"','ghost')+'</div><h3>Antworten & Erklärungen</h3><div class="exam-result-list">'+s.items.map((q,i)=>{const a=s.answers[i],ok=a===q.a;return '<details class="exam-result-item '+(ok?'result-correct':'result-wrong')+'" '+(!ok?'open':'')+'><summary><span class="exam-result-status">'+(ok?'✓':a===undefined?'–':'×')+'</span><span><strong>Aufgabe '+(i+1)+'</strong><small>'+esc(q.q)+'</small></span><span class="exam-detail-caret">⌄</span></summary><div class="exam-result-content">'+(s.kind==='reading'&&q.text?'<p class="exam-solution-text">'+esc(q.text)+'</p>':'')+(s.kind==='listening'?'<audio controls preload="none" playsinline src="audio/'+encodeURIComponent(q.id)+'.mp3"></audio><p class="exam-solution-text">'+esc(q.text)+'</p>':'')+'<p><span>Deine Antwort</span><strong>'+esc(a===undefined?'Nicht beantwortet':a)+'</strong></p><p><span>Richtige Antwort</span><strong>'+esc(q.a)+'</strong></p><p lang="en" class="exam-explanation">'+esc(q.why)+'</p></div></details>'}).join('')+'</div>'+examScoreView()+'</section>'
+  return '<section class="exam-results"><div class="exam-result-hero"><div><span class="exam-kicker">'+esc(conf.label.toUpperCase())+(s.mockSet?' · SATZ '+s.mockSet:'')+' · ABGESCHLOSSEN</span><h2>'+correct+' / '+s.items.length+' Punkte</h2><p>'+pct+'% richtig · '+answered+' beantwortet · '+examClockText(elapsed)+' gebraucht'+(s.reason==='elapsed'?' · Zeit abgelaufen':'')+'</p><p class="exam-fine" lang="en">'+(s.kind==='grammar'?'Grammar is supplementary training, not a DTZ component.':'The official receptive score combines listening and reading out of 45. This result alone does not determine your level.')+'</p></div><div class="exam-result-ring" style="--pct:'+pct+'%"><strong>'+pct+'%</strong><span>richtig</span></div></div><div class="exam-results-toolbar">'+examButton('Zur Prüfungsübersicht',s.mockSet?'sets-hub':'hub')+examButton('Neue Prüfung starten','start','data-kind="'+s.kind+'" '+(s.mockSet?'data-set="'+s.mockSet+'"':''),'ghost')+'</div><h3>Antworten & Erklärungen</h3><div class="exam-result-list">'+s.items.map((q,i)=>{const a=s.answers[i],ok=a===q.a;return '<details class="exam-result-item '+(ok?'result-correct':'result-wrong')+'" '+(!ok?'open':'')+'><summary><span class="exam-result-status">'+(ok?'✓':a===undefined?'–':'×')+'</span><span><strong>Aufgabe '+(q.number||i+1)+'</strong><small>'+esc(q.q)+'</small></span><span class="exam-detail-caret">⌄</span></summary><div class="exam-result-content">'+(s.kind==='reading'&&q.text?'<p class="exam-solution-text">'+esc(q.text)+'</p>':'')+(s.kind==='listening'?'<audio controls preload="none" playsinline src="'+esc(s.mockSet?mockAudioPath(q):'audio/'+encodeURIComponent(q.id)+'.mp3')+'"></audio><p class="exam-solution-text">'+esc(q.text)+'</p>':'')+'<p><span>Deine Antwort</span><strong>'+esc(a===undefined?'Nicht beantwortet':a)+'</strong></p><p><span>Richtige Antwort</span><strong>'+esc(q.a)+'</strong></p><p lang="en" class="exam-explanation">'+esc(q.why)+'</p></div></details>'}).join('')+'</div>'+examScoreView()+'</section>'
 }
 function examLevel(points,b1,a2){
   if(!Number.isFinite(points))return null;
@@ -272,7 +274,7 @@ function examScoreView(){
   const direct=v.mode==='levels';
   const levels=(k,label)=>'<label class="exam-score-field"><span>'+label+'</span><select data-exam-level="'+k+'" aria-label="'+label+' Niveau"><option value="">Auswählen</option>'+['B1','A2','unter A2'].map(x=>'<option value="'+x+'" '+(v.levels?.[k]===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
   const fields=direct?levels('receptive','Hören + Lesen')+levels('writing','Schreiben')+levels('speaking','Sprechen'):field('listening','Hören',20)+field('reading','Lesen',25)+field('writing','Schreiben · eigene Schätzung',20)+field('speaking','Sprechen · eigene Schätzung',100,'0.5');
-  return '<section class="exam-score-calculator"><span class="exam-kicker">PUNKTE & NIVEAU</span><h3>DTZ-Ergebnisrechner</h3><p>Trage die Punkte ein. Hören und Lesen werden zusammen ausgewertet.</p><p class="exam-fine" lang="en">Completed listening/reading tests prefill their latest scores. Enter writing and speaking estimates yourself; only official examiners can award certified scores. This calculator is not a certificate or a prediction.</p><div class="exam-score-mode"><label>Berechnung mit <select data-exam-score-mode aria-label="Punkte oder Niveaustufen"><option value="points" '+(!direct?'selected':'')+'>Punkten</option><option value="levels" '+(direct?'selected':'')+'>Niveaustufen</option></select></label></div><div class="exam-score-inputs">'+fields+'</div><div id="examScoreResult">'+examScoreResultHtml(v)+'</div><details class="exam-score-rules"><summary>Offizielle Grenzwerte und Kombinationen</summary><div class="exam-rules-table-wrap"><table class="exam-rules-table"><thead><tr><th>Niveau</th><th>Hören + Lesen /45</th><th>Schreiben /20</th><th>Sprechen /100</th></tr></thead><tbody><tr><th>B1</th><td>33–45</td><td>15–20</td><td>75–100</td></tr><tr><th>A2</th><td>20–32</td><td>7–14</td><td>35–74,5</td></tr><tr><th>unter A2</th><td>0–19</td><td>0–6</td><td>0–34,5</td></tr></tbody></table></div><p><strong>B1:</strong> Sprechen B1, ein schriftlicher Block B1 und der andere mindestens A2.</p><p><strong>A2:</strong> Sprechen mindestens A2 und mindestens ein schriftlicher Block mindestens A2, sofern die B1-Regel nicht erfüllt ist.</p><p><strong>Unter A2:</strong> Sonst kein A2/B1-Zertifikat.</p><p class="exam-fine">Stand: Abgleich mit der aktuell veröffentlichten g.a.s.t.-Übersicht und dem Übungssatz (Oktober 2026), geprüft im Dezember 2026. Keine abweichende November-2026-Punktregel aus diesen Quellen ersichtlich.</p><a href="'+examOfficialUrl+'" target="_blank" rel="noopener">g.a.s.t. · Offizielle DTZ-Übersicht</a><br><a href="'+examModelUrl+'" target="_blank" rel="noopener">g.a.s.t. · Übungssatz, Punkte und Teilergebnisse (S. 47–49)</a></details></section>'
+  return '<section class="exam-score-calculator"><span class="exam-kicker">PUNKTE & NIVEAU</span><h3>DTZ-Ergebnisrechner</h3><p>Trage die Punkte ein. Hören und Lesen werden zusammen ausgewertet.</p><p class="exam-fine" lang="en">Completed listening/reading tests prefill their latest scores from the same booklet where applicable. Enter writing and speaking estimates yourself; only official examiners can award certified scores. This calculator is not a certificate or a prediction.</p><div class="exam-score-mode"><label>Berechnung mit <select data-exam-score-mode aria-label="Punkte oder Niveaustufen"><option value="points" '+(!direct?'selected':'')+'>Punkten</option><option value="levels" '+(direct?'selected':'')+'>Niveaustufen</option></select></label></div><div class="exam-score-inputs">'+fields+'</div><div id="examScoreResult">'+examScoreResultHtml(v)+'</div><details class="exam-score-rules"><summary>Offizielle Grenzwerte und Kombinationen</summary><div class="exam-rules-table-wrap"><table class="exam-rules-table"><thead><tr><th>Niveau</th><th>Hören + Lesen /45</th><th>Schreiben /20</th><th>Sprechen /100</th></tr></thead><tbody><tr><th>B1</th><td>33–45</td><td>15–20</td><td>75–100</td></tr><tr><th>A2</th><td>20–32</td><td>7–14</td><td>35–74,5</td></tr><tr><th>unter A2</th><td>0–19</td><td>0–6</td><td>0–34,5</td></tr></tbody></table></div><p><strong>B1:</strong> Sprechen B1, ein schriftlicher Block B1 und der andere mindestens A2.</p><p><strong>A2:</strong> Sprechen mindestens A2 und mindestens ein schriftlicher Block mindestens A2, sofern die B1-Regel nicht erfüllt ist.</p><p><strong>Unter A2:</strong> Sonst kein A2/B1-Zertifikat.</p><p class="exam-fine">Stand: Abgleich mit der aktuell veröffentlichten g.a.s.t.-Übersicht und dem Übungssatz (Oktober 2026), geprüft im Dezember 2026. Keine abweichende November-2026-Punktregel aus diesen Quellen ersichtlich.</p><a href="'+examOfficialUrl+'" target="_blank" rel="noopener">g.a.s.t. · Offizielle DTZ-Übersicht</a><br><a href="'+examModelUrl+'" target="_blank" rel="noopener">g.a.s.t. · Übungssatz, Punkte und Teilergebnisse (S. 47–49)</a></details></section>'
 }
 function examHandleClick(e){
   const b=e.target.closest?.('[data-exam]');
@@ -280,14 +282,15 @@ function examHandleClick(e){
   e.preventDefault();e.stopPropagation();
   const act=b.dataset.exam;
   switch(act){
-    case 'start':if(window.confirm('Der Timer läuft sofort und kann nicht angehalten werden. Test starten?'))examStart(b.dataset.kind);break;
+    case 'start':if(window.confirm('Der Timer läuft sofort und kann nicht angehalten werden. Test starten?'))examStart(b.dataset.kind,b.dataset.set);break;
     case 'resume':setPage('exam');break;
     case 'hub':setPage('examhub');break;
-    case 'answer':examChoose(Number(b.dataset.index));break;
-    case 'clear':examClearAnswer();break;
+    case 'sets-hub':setPage('examsets');break;
+    case 'answer':examChoose(Number(b.dataset.index),Number(b.dataset.item));break;
+    case 'clear':examClearAnswer(Number(b.dataset.item));break;
     case 'jump':examMove(Number(b.dataset.index));break;
-    case 'next':examMove(Number(state.examSession?.index||0)+1);break;
-    case 'previous':examMove(Number(state.examSession?.index||0)-1);break;
+    case 'next':{const s=state.examSession;if(s){const group=examQuestionGroup(s);examMove(group[group.length-1]+1)}break;}
+    case 'previous':{const s=state.examSession;if(s)examMove(examQuestionGroup(s)[0]-1);break;}
     case 'review':{
       const s=examCheck();if(examActive(s)){const blank=s.items.findIndex((q,i)=>s.answers[i]===undefined);if(blank>=0)examMove(blank);else examSubmit()}break
     }

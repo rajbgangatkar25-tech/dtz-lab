@@ -4,7 +4,8 @@ An independent, mobile-first German study companion for the Deutsch-Test für Zu
 
 - 825 vocabulary cards, including chapter-linked headwords, individual pronunciations, examples, and spaced recall in textbook order.
 - 290 focused grammar exercises with English explanations, German instructions, and responsive grammar tables.
-- 44 reading tasks, 30 listening recordings, 10 writing prompts, 10 speaking scenarios, and mixed grammar practice.
+- 44 individual reading tasks, 30 individual listening recordings, 10 writing prompts, 10 speaking scenarios, and mixed grammar practice.
+- Eight complete original DTZ-format booklets, with 200 new reading questions (five parts), 160 new listening questions (four parts), and 128 multi-speaker German audio clips. The strict mode presents grouped questions and permits one playback per listening source; the relaxed mode enables replay, scrubbing, transcripts and immediate feedback. Booklet progress and combined receptive scores remain independent.
 - 47 original learning steps aligned with the ten chapters of *Schritt für Schritt zum DTZ*, plus core grammar foundations.
 - Three appearance modes: botanical, plain, and dark.
 - Independent **Lernen** and **Prüfung** modes: relaxed feedback in study, time-limited original exam simulations with delayed feedback and one-play listening.
@@ -13,7 +14,7 @@ An independent, mobile-first German study companion for the Deutsch-Test für Zu
 - DTZ score calculator based on the published g.a.s.t. scoring thresholds, with self-assessed writing/speaking clearly marked as estimates.
 - Validated local JSON backups, dated exports, and installable offline-ready web app. No backend or account required.
 
-This is independent supplemental learning material, not an official exam or reproduction of the licensed coursebook. The book remains with its publisher, Hueber. The vocabulary uses isolated German headwords; definitions, examples, drills, audio scripts, and supplemental lessons were independently prepared. German listening and pronunciation audio is synthesized. The botanical illustration is original.
+This is independent supplemental learning material, not an official exam or reproduction of the licensed coursebook. The book remains with its publisher, Hueber. The vocabulary uses isolated German headwords; definitions, examples, drills, audio scripts, and supplemental lessons were independently prepared. German listening and pronunciation audio is synthesized; it uses separate clips rather than the continuous audio of the official listening exam. The botanical illustration is original.
 
 ## Run locally
 

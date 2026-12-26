@@ -60,7 +60,7 @@ function weakLookup(category,id,type,direction) {
     let list=category==='reading'&&typeof READ!=='undefined'?READ:
       category==='listening'&&typeof LISTEN!=='undefined'?LISTEN:
       category==='grammar'&&typeof GRAMMAR!=='undefined'?GRAMMAR:[];
-    item=list.find(x=>String(x.id)===id);
+    item=list.find(x=>String(x.id)===id)||(typeof mockFindItem==='function'?mockFindItem(category,id):null);
     if(item) return {...item,unit:item.u,tag:item.tag||(typeof unitName==='function'?unitName(item.u):WEAK_CATEGORIES[category])};
   }
   return null;

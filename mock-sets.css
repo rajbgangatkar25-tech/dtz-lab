@@ -1,0 +1,17 @@
+/* Booklet views share the DTZ lab type, spacing and theme. */
+.mock-kicker{display:block;color:var(--blue);font-size:.77rem;letter-spacing:.045em;font-weight:650;margin-bottom:8px}
+.mock-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.mock-set-card{border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:16px;min-width:0}
+.mock-set-title{display:flex;align-items:center;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.mock-set-title h3{margin:0;color:var(--ink);font-size:1.04rem}.mock-set-title p{margin:3px 0 0;color:var(--muted);font-size:.77rem}
+.mock-number{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--active);color:var(--blue);font-weight:750;flex:0 0 40px}
+.mock-skill{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 0 0}.mock-skill>div{min-width:0}.mock-skill strong,.mock-skill span,.mock-skill small{display:block}.mock-skill span{font-size:.8rem;color:var(--muted);margin:2px 0}.mock-skill small{font-size:.73rem;color:var(--blue)}.mock-skill button{min-height:44px;min-width:96px;font-size:.81rem;padding:8px 11px;white-space:nowrap}
+.mock-study-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start}.mock-study-layout>article,.mock-study-layout>aside{min-width:0}
+.mock-passage{line-height:1.64;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid var(--line);background:var(--subtle);border-radius:9px;color:var(--ink);font-size:.95rem;margin-bottom:16px}
+.mock-study-question{padding:10px 0 15px;border-bottom:1px solid var(--line);margin-bottom:10px}.mock-study-question h3{font-size:1rem;margin:6px 0 12px}.mock-q-number{font-size:.74rem;letter-spacing:.04em;color:var(--blue);font-weight:600}.mock-study-question .choice{font-size:.93rem;overflow-wrap:anywhere}
+.mock-study .audio-panel{margin-bottom:15px}.mock-study audio{display:block;width:100%;margin-bottom:10px}
+.mock-set-entry{padding:14px 16px;border:1px solid var(--line);border-radius:9px;background:var(--active);display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.mock-set-entry h3{margin:0;font-size:1rem}.mock-set-entry p{margin:3px 0;color:var(--muted);font-size:.83rem}.mock-set-entry button{font-size:.82rem;min-height:44px;white-space:nowrap}
+.exam-fixed-question{padding:0 0 14px;margin-bottom:15px;border-bottom:1px solid var(--line)}.exam-fixed-question:last-of-type{border-bottom:0}.exam-fixed-question .exam-question-text{margin-top:7px}.exam-fixed-question .mock-q-number{margin-top:12px}.exam-fixed-question button.exam-option{overflow-wrap:anywhere}
+@media(max-width:700px){.mock-overview-grid,.mock-study-layout{grid-template-columns:1fr}.mock-set-card{padding:13px}.mock-passage{padding:13px}.mock-set-entry{align-items:flex-start}.mock-set-entry button{white-space:normal}}
+.mock-combined{font-size:.83rem;color:var(--blue);margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.mock-match-options{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.mock-match-options .choice,.mock-match-options .exam-option{display:grid;place-items:center;min-height:44px;width:100%;padding:7px 4px;justify-content:center;text-align:center}.mock-match-options .choice span,.mock-match-options .exam-option span{font-size:.94rem;font-weight:650}.mock-match-options .choice b{display:none}

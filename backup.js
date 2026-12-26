@@ -14,7 +14,7 @@ const DTZ_BACKUP_BASE = {
  * compatibility error, not silently discarded data. */
 const DTZ_BACKUP_OPTIONAL = {
   weakSpots:'record', weakSpotsVersion:'version', examSession:'recordOrNull', examHistory:'array', examScoreInputs:'record',
-  productive:'record',
+  productive:'record', mockStudy:'record',
   lastBackup:'dateOrNull'
 };
 let dtzPendingBackup = null;
@@ -126,8 +126,14 @@ function dtzValidateFeature(k,value){
     for(const f of ['misses','corrects','spacedCorrect'])optional(spot,f,v=>dtzBackupInt(v,f));
     stamps(spot,['createdAt','lastAttemptAt','lastMissAt','lastCorrectAt','dueAt','clearedAt','maintenanceAt','lastSpacedCorrectAt']);
   });
+  if(k==='mockStudy')each(value,'Übungssätze',(s,id)=>{
+    dtzBackupObject(s,'Übungssatz');enumeration(s.kind,['reading','listening'],'Übungstyp');dtzBackupInt(s.number,'Satz',1,8);
+    if(id!==s.kind+':'+s.number)dtzBackupError('Ungültiger Übungssatz-Schlüssel.');
+    const total=s.kind==='reading'?25:20;dtzBackupInt(s.index,'Aufgabenindex',0,total-1);stamps(s,['startedAt','finishedAt']);
+    each(s.answers,'Antworten',(v,idx)=>{dtzBackupInt(Number(idx),'Aufgabenindex',0,total-1);dtzBackupString(v,'Antwort');});
+  });
   if(k==='examSession'&&value!==null){
-    const s=value;kind(s.kind);status(s.status);dtzBackupIdentifier(s.id,'Prüfungs-ID');
+    const s=value;kind(s.kind);status(s.status);dtzBackupIdentifier(s.id,'Prüfungs-ID');optional(s,'mockSet',v=>dtzBackupInt(v,'Satz',1,8));
     const items=dtzBackupArray(s.items,'Prüfungsaufgaben');
     if(items.length!==(s.kind==='reading'?25:20))dtzBackupError('Ungültige Anzahl Prüfungsaufgaben.');
     dtzBackupInt(s.index,'Aufgabenposition',0,items.length-1);
@@ -137,7 +143,7 @@ function dtzValidateFeature(k,value){
       dtzBackupObject(item,'Prüfungsaufgabe');dtzBackupIdentifier(item.id,'Aufgaben-ID');
       if(ids.has(item.id))dtzBackupError('Doppelte Prüfungsaufgabe.');ids.add(item.id);
       for(const f of ['q','a','text','why','tag','format'])optional(item,f,v=>dtzBackupString(v,f));
-      dtzBackupString(item.q,'Frage',200000,true);dtzBackupString(item.a,'Lösung',200000,true);
+      optional(item,'clip',v=>dtzBackupIdentifier(v,'Audio-ID'));optional(item,'number',v=>dtzBackupInt(v,'Aufgabennummer',1,45));optional(item,'part',v=>dtzBackupInt(v,'Teil',1,5));dtzBackupString(item.q,'Frage',200000,true);dtzBackupString(item.a,'Lösung',200000,true);
       strings(item.options,'Antwortoptionen');
       if(!item.options.includes(item.a))dtzBackupError('Ungültige Aufgabenantwort.');
     });
@@ -150,11 +156,12 @@ function dtzValidateFeature(k,value){
   }
   if(k==='examHistory')value.forEach(item=>{
     dtzBackupObject(item,'Prüfungsergebnis');kind(item.kind);
-    dtzBackupIdentifier(item.id,'Prüfungs-ID');dtzBackupInt(item.count,'Aufgabenzahl',1,1000);
+    dtzBackupIdentifier(item.id,'Prüfungs-ID');optional(item,'mockSet',v=>dtzBackupInt(v,'Satz',1,8));dtzBackupInt(item.count,'Aufgabenzahl',1,1000);
     dtzBackupInt(item.score,'Punkte',0,item.count);dtzBackupInt(item.answered,'Antwortzahl',0,item.count);
     stamps(item,['finishedAt','startedAt']);
   });
   if(k==='examScoreInputs'){
+    optional(value,'mockSet',v=>dtzBackupInt(v,'Satz',1,8));
     for(const f of ['listening','reading','writing','speaking','mode'])optional(value,f,v=>dtzBackupString(v,f,100));
     optional(value,'levels',o=>each(o,'Sprachniveaus',(v,id)=>dtzBackupString(v,id,100)));
   }
@@ -369,8 +376,8 @@ function dtzPWAMarkup(){
   const s=dtzPWAState;
   const installed=window.matchMedia?.('(display-mode: standalone)').matches||window.navigator.standalone===true;
   const install=installed?'<p class="backup-meta">✓ App-Ansicht aktiv</p>':dtzPWAInstallEvent?'<button type="button" class="secondary" data-backup-action="install-app">App installieren</button>':'<p class="backup-note">Installieren: Auf dem iPhone/iPad in Safari das Teilen-Menü öffnen und „Zum Home-Bildschirm“ wählen. Auf anderen Geräten kann der Browser „App installieren“ anbieten.</p>';
-  const total=s.audioTotal||855, done=s.audioDone||0, pct=total?Math.round(done/total*100):0;
-  const size=s.audioBytes?Math.round(s.audioBytes/1024/1024)+' MB':'ca. 15 MB';
+  const total=s.audioTotal||983, done=s.audioDone||0, pct=total?Math.round(done/total*100):0;
+  const size=s.audioBytes?Math.round(s.audioBytes/1024/1024)+' MB':'ca. 35 MB';
   const status=!s.supported?'Offline-Speichern ist in diesem Browser nicht verfügbar.':s.error?s.error:s.busy?'Audio wird gespeichert … ('+done+'/'+total+')':!s.ready?'Offline-Speicher wird vorbereitet …':s.shell?'✓ Texte und Kursmaterial offline verfügbar.':'Kursmaterial konnte nicht vollständig offline gespeichert werden.';
   const pack=s.ready?(done>=total?'✓ Vollständiges Audio-Paket offline verfügbar.':done+' von '+total+' Audiodateien gespeichert.'):'Audiodateien können nach erfolgreicher Vorbereitung geladen werden.';
   return install+'<div class="backup-offline-box"><p role="status" aria-live="polite" data-pwa-status><strong>'+dtzBackupEsc(status)+'</strong></p><p data-pwa-pack>'+dtzBackupEsc(pack)+'</p><progress max="100" value="'+pct+'" aria-label="Audio-Download" data-pwa-progress>'+pct+'%</progress><div class="actions"><button type="button" class="primary" data-backup-action="cache-audio" '+(!s.ready||s.busy||done>=total?'disabled':'')+'>'+(done===0?'Audio offline speichern':'Audio-Download fortsetzen')+' ('+dtzBackupEsc(size)+')</button><button type="button" class="ghost" data-backup-action="clear-audio" '+(!s.ready||s.busy||done===0?'disabled':'')+'>Nur Offline-Audio löschen</button><button type="button" class="ghost" data-backup-action="refresh-offline" '+(!s.supported||s.busy?'disabled':'')+'>Status prüfen</button></div><p class="backup-note">Am besten im WLAN laden. Die App bleibt online nutzbar, auch wenn Offline-Speichern nicht klappt. Dein Browser kann gespeicherte Dateien bei Speicherknappheit entfernen.</p>'+(s.update?'<button type="button" class="secondary" data-backup-action="update-app">Neue App-Version laden</button>':'')+'</div>';
