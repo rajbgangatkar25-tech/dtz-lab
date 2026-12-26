@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" aria-label="DTZ Lab">
+  <rect width="512" height="512" fill="#fbf8ef"/>
+  <rect x="76" y="76" width="360" height="360" rx="72" fill="#145f48"/>
+  <path d="M136 177c45-23 84-17 120 11 36-28 75-34 120-11v153c-45-23-84-17-120 11-36-28-75-34-120-11z" fill="#fffdf6"/>
+  <path d="M256 188v153" fill="none" stroke="#145f48" stroke-width="8" stroke-linecap="round"/>
+  <path d="M163 219h61m-61 25h61m-61 25h61m65-50h61m-61 25h61m-61 25h61" stroke="#145f48" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="356" cy="158" r="22" fill="#eac56c" stroke="#145f48" stroke-width="4"/>
+  <text x="256" y="391" text-anchor="middle" fill="#fffdf6" font-family="system-ui,sans-serif" font-weight="800" font-size="54" letter-spacing="3">DTZ</text>
+</svg>

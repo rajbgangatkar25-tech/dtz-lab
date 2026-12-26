@@ -7,7 +7,11 @@ An independent, mobile-first German study companion for the Deutsch-Test für Zu
 - 44 reading tasks, 30 listening recordings, 10 writing prompts, 10 speaking scenarios, and mixed grammar practice.
 - 47 original learning steps aligned with the ten chapters of *Schritt für Schritt zum DTZ*, plus core grammar foundations.
 - Three appearance modes: botanical, plain, and dark.
-- Local progress, personal vocabulary, and writing drafts; no backend or account required.
+- Independent **Lernen** and **Prüfung** modes: relaxed feedback in study, time-limited original exam simulations with delayed feedback and one-play listening.
+- A spaced weak-spot review queue for missed vocabulary, grammar, reading, and listening items.
+- Writing drafts and a self-check rubric; speaking prompts and on-device recording/playback.
+- DTZ score calculator based on the published g.a.s.t. scoring thresholds, with self-assessed writing/speaking clearly marked as estimates.
+- Validated local JSON backups, dated exports, and installable offline-ready web app. No backend or account required.
 
 This is independent supplemental learning material, not an official exam or reproduction of the licensed coursebook. The book remains with its publisher, Hueber. The vocabulary uses isolated German headwords; definitions, examples, drills, audio scripts, and supplemental lessons were independently prepared. German listening and pronunciation audio is synthesized. The botanical illustration is original.
 
@@ -23,7 +27,9 @@ Open http://localhost:8000. All assets use relative paths, including audio.
 
 ## Privacy and progress
 
-Progress is saved in browser local storage. No API credentials, private enrollment data, or user chat history are included. Use **Fortschritt → Exportieren / Importieren** to move an existing backup between browsers or site origins.
+Progress is saved in browser local storage. No API credentials, private enrollment data, or user chat history are included. Use **Fortschritt → Exportieren / Importieren** to move an existing backup between browsers or site origins. Backups explicitly replace local progress only after confirmation; store exported files somewhere safe. The exam deadline is an absolute timestamp, so leaving or refreshing does not pause it. Spoken practice recordings are held locally in the browser, never sent to a server.
+
+For the mobile home screen, open the GitHub Pages site in Safari on iPhone/iPad and use Share → Add to Home Screen; on other supported browsers use the install command. Offline access requires the initial online load and any optional audio download. The app is a learning simulation, not a secured or certified examination.
 
 ## Official resources
 

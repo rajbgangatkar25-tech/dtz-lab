@@ -4,3 +4,4 @@ dtz-lab-progress.json
 .env
 .env.*
 node_modules/
+dtz-lab-backup-*.json
