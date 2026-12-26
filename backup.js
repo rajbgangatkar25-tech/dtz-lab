@@ -463,8 +463,7 @@ if(typeof window!=='undefined'&&typeof document!=='undefined'){
       dtzPWAState.busy=true;dtzPWAState.error='';dtzPWAUI();await dtzPWAMessage('CACHE_AUDIO');return;
     }
     if(action==='clear-audio'){
-      if(!window.confirm('Nur gespeicherte Audiodateien löschen? Dein Lernstand bleibt erhalten.'))return;
-      dtzPWAState.busy=true;dtzPWAState.error='';dtzPWAUI();await dtzPWAMessage('CLEAR_AUDIO');return;
+      dtzConfirm('Dein Lernstand bleibt erhalten.',async()=>{dtzPWAState.busy=true;dtzPWAState.error='';dtzPWAUI();await dtzPWAMessage('CLEAR_AUDIO')},{title:'Offline-Audio löschen?',accept:'Audio löschen'});return;
     }
     if(action==='refresh-offline'){
       dtzPWAState.error='';dtzPWAUI();await dtzPWAMessage('GET_STATUS');return;

@@ -2,7 +2,7 @@
 /* Scoped offline cache; all URLs are relative to the service-worker scope.
  * Shell assets use network-first revalidation. The full audio pack is
  * explicitly downloaded from the settings panel, not during install. */
-const DTZ_SHELL_VERSION='2026-12-26.2';
+const DTZ_SHELL_VERSION='2026-12-26.3';
 const DTZ_AUDIO_VERSION='34a1668e43ea0290';
 const DTZ_SCOPE=self.registration.scope;
 const DTZ_PREFIX='dtz-lab:'+DTZ_SCOPE+':';

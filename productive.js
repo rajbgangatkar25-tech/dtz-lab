@@ -214,13 +214,13 @@
     }
   }
   function startClock(){if(tick!==null)clearInterval(tick);tick=setInterval(updateClocks,250);}
-  root.productiveCleanup=function(nextPage){
+  root.productiveCleanup=function(nextPage,confirmed=false){
     if(nextPage && viewState.kind){
       const messages=[];
       if(viewState.kind==='writing'&&viewState.exam&&reconcileWriting()?.status==='active')messages.push('Die Schreibzeit läuft weiter. Du kannst nur bis zum Fristende zurückkehren.');
       if(viewState.kind==='speaking'&&viewState.exam&&speakingExam()?.status==='active'&&Object.values(speakingExam().parts).some(p=>p.deadline>now()))messages.push('Die gestartete Sprechzeit läuft weiter und kann nicht zurückgesetzt werden.');
       if(viewState.kind==='speaking'&&(recordings.size||activeMic()||pendingMic))messages.push('Deine lokalen Aufnahmen werden beim Verlassen gelöscht.');
-      if(messages.length&&!window.confirm(messages.join('\n')+'\n\nMöchtest du die Übung wirklich verlassen?'))return false;
+      if(messages.length&&!confirmed)return dtzConfirm(messages.join('\n'),()=>setPage(nextPage,true),{title:'Übung verlassen?',accept:'Seite verlassen'});
     }
     if(tick!==null)clearInterval(tick);tick=null;viewState.kind=null;++mediaEpoch;closeRecorder(false);for(const r of recordings.values()){URL.revokeObjectURL(r.url);}recordings.clear();mediaNotes='';resetSpeakingTimer();return true;
   };
@@ -267,7 +267,7 @@
       case 'copy-draft':{const text=select('#productive-draft')?.value||'';if(!text){notice('Kein Text zum Kopieren.');break;}try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);else{const t=select('#productive-draft');t.focus();t.select();if(!document.execCommand('copy'))throw Error('copy');}notice('Text kopiert.');}catch(_){const t=select('#productive-draft');if(t){t.focus();t.select();}notice('Text ausgewählt. Halte den Text gedrückt und wähle Kopieren.');}break;}
       case 'start-writing-exam':startWriting();break;
       case 'choose-writing-exam':chooseWriting(+el.dataset.pTask);break;
-      case 'finish-writing-exam':{const ex=reconcileWriting();if(ex?.status==='active'){if(window.confirm('Möchtest du wirklich abgeben? Danach kannst du deine Antwort nicht mehr ändern.'))finishWriting('submitted',true);}else rerender();break;}
+      case 'finish-writing-exam':{const ex=reconcileWriting();if(ex?.status==='active'){dtzConfirm('Danach kannst du deine Antwort nicht mehr ändern.',()=>{if(reconcileWriting()?.status==='active')finishWriting('submitted',true);else rerender()},{title:'Schreibaufgabe abgeben?',accept:'Text abgeben'});}else rerender();break;}
       case 'new-writing-exam':newWriting();break;
       case 'speaking-part':movePart(+el.dataset.pPart);break;
       case 'previous-part':movePart(viewState.part-1);break;
@@ -280,7 +280,7 @@
       case 'start-recording':await beginRecording();break;
       case 'stop-recording':stopRecording();break;
       case 'delete-recording':if(!viewState.exam||viewState.speakDone){dropRecording(speakKey());rerender();}break;
-      case 'finish-speaking':if(viewState.exam){const e=speakingExam();if(e?.status!=='active'||!window.confirm('Möchtest du die Simulation wirklich abschließen? Die Sprechzeit kann danach nicht geändert werden.'))break;e.status='finished';e.finishedAt=now();persist();}closeRecorder(true);viewState.speakDone=true;resetSpeakingTimer();rerender();break;
+      case 'finish-speaking':{const finish=()=>{if(viewState.exam){const ex=speakingExam();if(ex?.status!=='active')return;ex.status='finished';ex.finishedAt=now();persist();}closeRecorder(true);viewState.speakDone=true;resetSpeakingTimer();rerender();};if(viewState.exam){dtzConfirm('Die Sprechzeit kann danach nicht geändert werden.',finish,{title:'Simulation abschließen?',accept:'Abschließen'});}else finish();break;}
       case 'restart-speaking':if(viewState.exam&&speakingExam()?.status!=='finished')break;++mediaEpoch;closeRecorder(false);for(const r of recordings.values())URL.revokeObjectURL(r.url);recordings.clear();viewState.part=1;viewState.planStep=0;viewState.speakDone=false;resetSpeakingTimer();if(viewState.exam)newSpeakingExam();rerender();break;
     }
   });

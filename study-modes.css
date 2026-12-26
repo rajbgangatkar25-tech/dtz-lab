@@ -8,3 +8,12 @@ body[data-study-mode=exam] .learning-mode-segment button.selected{color:var(--bl
 body[data-study-mode=exam] .learning-mode-caption{color:var(--blue)}
 @media(max-width:480px){.learning-mode{gap:7px;padding-top:8px}.learning-mode-segment button{padding:8px 14px;min-height:38px}.learning-mode-caption{font-size:.73rem;max-width:115px}}
 @media(max-width:330px){.learning-mode-caption{display:none}.learning-mode-segment{width:100%}.learning-mode-segment button{flex:1}}
+/* In-page confirmations work even when the host disables browser modals. */
+.dtz-confirm-overlay[hidden]{display:none!important}
+.dtz-confirm-overlay{position:fixed;inset:0;z-index:10000;background:rgba(20,31,26,.55);display:grid;place-items:center;padding:20px;overscroll-behavior:contain}
+.dtz-confirm-card{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgb(0 0 0 / 18%);padding:22px;width:min(100%,400px);max-height:calc(100dvh - 40px);overflow:auto}
+.dtz-confirm-card h2{margin:0 0 9px;font-size:1.15rem;line-height:1.3}
+.dtz-confirm-card p{margin:0 0 18px;font-size:.95rem;line-height:1.5;white-space:pre-line}
+.dtz-confirm-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.dtz-confirm-actions button{min-height:44px;min-width:110px;flex:1}
+body.dtz-confirm-open{overflow:hidden}

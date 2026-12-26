@@ -168,8 +168,7 @@ function examSubmit(){
   const s=examCheck();if(!examActive(s)){render();return}
   const blank=s.items.length-examAnswerCount(s);
   const question=blank?'Noch '+blank+' Aufgaben ohne Antwort. Wirklich abgeben?':'Test jetzt endgültig abgeben?';
-  if(!window.confirm(question))return;
-  examFinalize('submitted',s);render()
+  dtzConfirm(question,()=>{const current=examCheck();if(examActive(current)&&current.id===s.id)examFinalize('submitted',current);render()},{title:'Prüfung abgeben',accept:'Endgültig abgeben'})
 }
 function examTick(){
   if(typeof state==='undefined')return;
@@ -191,9 +190,9 @@ function examTick(){
   }
 }
 // setPage may call this before switching routes. Returning false cancels navigation.
-function examCleanup(nextPage){
+function examCleanup(nextPage,confirmed=false){
   if(page==='exam'&&nextPage!=='exam'&&examActive(state.examSession)&&examValidSession(state.examSession)){
-    if(!window.confirm('Der Test läuft weiter, auch wenn du die Seite verlässt. Später kannst du zur Prüfung zurückkehren. Jetzt verlassen?'))return false;
+    if(!confirmed)return dtzConfirm('Der Test läuft weiter, auch wenn du die Seite verlässt. Später kannst du zur Prüfung zurückkehren.',()=>setPage(nextPage,true),{title:'Prüfung verlassen?',accept:'Seite verlassen'});
   }
   if(page==='exam'&&nextPage!=='exam')examStopAudio();
   return true;
@@ -282,7 +281,7 @@ function examHandleClick(e){
   e.preventDefault();e.stopPropagation();
   const act=b.dataset.exam;
   switch(act){
-    case 'start':if(window.confirm('Der Timer läuft sofort und kann nicht angehalten werden. Test starten?'))examStart(b.dataset.kind,b.dataset.set);break;
+    case 'start':{const kind=b.dataset.kind,set=b.dataset.set;const config=EXAM_CONFIG[kind];if(!config)break;dtzConfirm('Der Timer läuft sofort und kann nicht angehalten werden. '+config.minutes+' Minuten · '+config.count+' Aufgaben.',()=>examStart(kind,set),{title:config.label+' starten?',accept:'Jetzt starten'});break;}
     case 'resume':setPage('exam');break;
     case 'hub':setPage('examhub');break;
     case 'sets-hub':setPage('examsets');break;

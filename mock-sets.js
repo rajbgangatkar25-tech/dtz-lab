@@ -90,6 +90,6 @@ document.addEventListener('click',e=>{
  case 'jump':if(s&&Number(b.dataset.mockIndex)>=0&&Number(b.dataset.mockIndex)<mockItems(s.kind,s.number).length){s.index=Number(b.dataset.mockIndex);save();render();window.scrollTo({top:0,behavior:'instant'})}break;
  case 'answer':mockStudyAnswer(Number(b.dataset.mockIndex),Number(b.dataset.option));break;
  case 'overview':setPage('sets');break;
- case 'restart':if(s&&window.confirm('Diesen Übungssatz erneut beginnen? Dein Fehlerverlauf bleibt erhalten.')){s.index=0;s.answers={};delete s.finishedAt;s.startedAt=Date.now();save();render()}break;
+ case 'restart':if(s)dtzConfirm('Dein Fehlerverlauf bleibt erhalten.',()=>{s.index=0;s.answers={};delete s.finishedAt;s.startedAt=Date.now();save();render()},{title:'Übungssatz neu beginnen?',accept:'Neu beginnen'});break;
  }
 });

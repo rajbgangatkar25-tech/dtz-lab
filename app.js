@@ -12,9 +12,34 @@ const shuffle=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Ma
 const unitName=n=>+n===0?'Grundlagen':(UNITS.find(x=>x.n===+n)?.title||'Alle Lektionen');
 const labelFor=n=>unit==='all'?'Alle Lektionen':unitName(unit);
 const formatDate=t=>t?new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'Neu';
+// Native window.confirm() is unavailable inside some iOS/embedded webviews.
+// Keep confirmations in the rendered page, with the same opt-in behaviour.
+let dtzConfirmPending=null,dtzConfirmFocus=null;
+function dtzConfirm(message,onAccept,{title='Bestätigen',accept='Bestätigen'}={}){
+ const overlay=document.getElementById('dtzConfirmOverlay');
+ if(!overlay){notify('Bestätigung konnte nicht geöffnet werden. Bitte lade die Seite neu.');return false;}
+ if(dtzConfirmPending)return false;
+ dtzConfirmPending=onAccept;dtzConfirmFocus=document.activeElement;
+ document.getElementById('dtzConfirmTitle').textContent=title;
+ document.getElementById('dtzConfirmMessage').textContent=message;
+ document.getElementById('dtzConfirmAccept').textContent=accept;
+ overlay.hidden=false;document.body.classList.add('dtz-confirm-open');
+ overlay.querySelector('[data-confirm-action="cancel"]')?.focus({preventScroll:true});
+ return false;
+}
+function dtzCloseConfirm(accepted){
+ if(!dtzConfirmPending)return;
+ const action=dtzConfirmPending,previous=dtzConfirmFocus;dtzConfirmPending=null;dtzConfirmFocus=null;
+ const overlay=document.getElementById('dtzConfirmOverlay');if(overlay)overlay.hidden=true;
+ document.body.classList.remove('dtz-confirm-open');
+ if(accepted){try{const result=action();if(result&&typeof result.catch==='function')result.catch(()=>notify('Aktion konnte nicht abgeschlossen werden. Bitte versuche es erneut.'))}catch(e){console.error(e);notify('Aktion konnte nicht abgeschlossen werden. Bitte versuche es erneut.')}}
+ if(previous?.isConnected)previous.focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-confirm-action]');if(!b)return;e.preventDefault();e.stopPropagation();dtzCloseConfirm(b.dataset.confirmAction==='accept');},true);
+document.addEventListener('keydown',e=>{if(!dtzConfirmPending)return;if(e.key==='Escape'){e.preventDefault();dtzCloseConfirm(false)}else if(e.key==='Tab'){const o=document.getElementById('dtzConfirmOverlay');const buttons=o?.querySelectorAll('button');if(buttons?.length){const first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}});
 function notify(t){$('#notification').textContent=t;setTimeout(()=>{if($('#notification').textContent===t)$('#notification').textContent=''},4000)}
 function navMarkup(mobile=false){return (mobile?nav.filter(n=>['home','course','review','words','practice'].includes(n[0])):nav).map(([id,icon,label])=>{let active=page===id||(mobile&&id==='practice'&&['grammar','reading','listening','writing','speaking','weak','sets','mockstudy'].includes(page));return `<button class="nav-btn ${active?'active':''}" data-go="${id}" ${['course','review','words','practice','grammar','reading','listening','writing','speaking'].includes(id)?'data-unit="all"':''} ${active?'aria-current="page"':''}><span>${navIcon(id)}</span>${mobile?({'Wortschatz':'Wörter','Wiederholen':'Karten','Prüfung':'Prüfung'}[label]||label):label}</button>`}).join('')}
-function setPage(p){if(p!==page){if(typeof examCleanup==='function'&&examCleanup(p)===false)return;if(typeof productiveCleanup==='function'&&productiveCleanup(p)===false)return;if(typeof weakCleanup==='function')weakCleanup()}if(p==='review'){reviewRound=new Set();mode='due'}clearInterval(timer);timer=null;try{speechSynthesis.cancel();if(wordAudio)wordAudio.pause()}catch(e){}page=p;if(p==='course'){let cp=state.coursePos?.[unit];chapterTab=cp?.tab||(+unit===0?'grammar':'start');conceptIndex=cp?.concept||0;if(unit!=='all'){state.lastCourseUnit=String(unit);save()}}wordLimit=60;card=null;revealed=false;typed='';result='';quiz={};listenPlayed=false;transcript=false;render();window.scrollTo({top:0,behavior:'instant'})}
+function setPage(p,confirmed=false){if(p!==page){if(typeof examCleanup==='function'&&examCleanup(p,confirmed)===false)return;if(typeof productiveCleanup==='function'&&productiveCleanup(p,confirmed)===false)return;if(typeof weakCleanup==='function')weakCleanup()}if(p==='review'){reviewRound=new Set();mode='due'}clearInterval(timer);timer=null;try{speechSynthesis.cancel();if(wordAudio)wordAudio.pause()}catch(e){}page=p;if(p==='course'){let cp=state.coursePos?.[unit];chapterTab=cp?.tab||(+unit===0?'grammar':'start');conceptIndex=cp?.concept||0;if(unit!=='all'){state.lastCourseUnit=String(unit);save()}}wordLimit=60;card=null;revealed=false;typed='';result='';quiz={};listenPlayed=false;transcript=false;render();window.scrollTo({top:0,behavior:'instant'})}
 function setUnit(u){if(page==='review')reviewRound=new Set();unit=u;if(page==='course'){let p=state.coursePos?.[unit];chapterTab=p?.tab||(+unit===0?'grammar':'start');conceptIndex=p?.concept||0;}wordLimit=60;state.lastUnit=u;save();card=null;revealed=false;typed='';result='';quiz={};listenPlayed=false;transcript=false;wIdx=sIdx=0;render()}
 function btn(text,action,cl='primary',more=''){return `<button class="${cl}" data-action="${action}" ${more}>${text}</button>`}
 function go(text,target,cl='primary',u=''){return `<button class="${cl}" data-go="${target}" ${u!==''?`data-unit="${u}"`:''}>${text}</button>`}
