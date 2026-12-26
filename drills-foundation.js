@@ -58,7 +58,219 @@ const DRILLS_FOUNDATION = {
     {q:"Ergänze das Reflexivpronomen: Wir treffen ___ am Bahnhof.",a:"uns",alternatives:[],why:"The reflexive form of wir is uns."},
     {q:"Ergänze das Reflexivpronomen: Hast du ___ bei der Arbeit krankgemeldet?",a:"dich",alternatives:[],why:"With du, the Akkusativ reflexive of sich krankmelden is dich."},
     {q:"Ergänze das Reflexivpronomen: Ich wasche ___ die Hände.",a:"mir",alternatives:[],why:"Die Hände is already the Akkusativ object; the reflexive pronoun is Dativ mir."}
-  ]
+  ],
+  "0-5": [
+  {
+    "q": "Ergänze (ich): ___ Bruder wohnt in Berlin.",
+    "a": "Mein",
+    "alternatives": [],
+    "why": "Bruder is masculine Nominativ, stem mein without ending."
+  },
+  {
+    "q": "Ergänze (ich): Ich besuche ___ Bruder.",
+    "a": "meinen",
+    "alternatives": [],
+    "why": "Besuchen takes Akkusativ; masculine -en."
+  },
+  {
+    "q": "Ergänze (ich): Ich helfe ___ Bruder.",
+    "a": "meinem",
+    "alternatives": [],
+    "why": "Helfen requires Dativ; masculine -em."
+  },
+  {
+    "q": "Ergänze (du): ___ Schwester ist hier.",
+    "a": "Deine",
+    "alternatives": [],
+    "why": "Feminine Nominativ takes -e."
+  },
+  {
+    "q": "Ergänze (du): Ich sehe ___ Schwester.",
+    "a": "deine",
+    "alternatives": [],
+    "why": "Feminine Akkusativ takes -e."
+  },
+  {
+    "q": "Ergänze (du): Ich fahre mit ___ Schwester.",
+    "a": "deiner",
+    "alternatives": [],
+    "why": "Mit + feminine Dativ → deiner."
+  },
+  {
+    "q": "Ergänze (er): Er sucht ___ Handy.",
+    "a": "sein",
+    "alternatives": [],
+    "why": "Neuter Akkusativ has no ending."
+  },
+  {
+    "q": "Ergänze (er): Er spielt mit ___ Kind.",
+    "a": "seinem",
+    "alternatives": [],
+    "why": "Mit + neuter Dativ → seinem."
+  },
+  {
+    "q": "Ergänze (sie, Singular): Sie besucht ___ Eltern.",
+    "a": "ihre",
+    "alternatives": [],
+    "why": "Her parents: plural Akkusativ → ihre."
+  },
+  {
+    "q": "Ergänze (wir): Wir sprechen mit ___ Freunden.",
+    "a": "unseren",
+    "alternatives": [],
+    "why": "Dativ plural ends in -en and Freunde takes -n."
+  },
+  {
+    "q": "Ergänze (ihr): Habt ihr ___ Schlüssel dabei? (der Schlüssel, Singular)",
+    "a": "euren",
+    "alternatives": [],
+    "why": "Masculine Akkusativ euer → euren."
+  },
+  {
+    "q": "Ergänze (ihr): Fahrt ihr mit ___ Auto?",
+    "a": "eurem",
+    "alternatives": [],
+    "why": "Neuter Dativ euer → eurem."
+  },
+  {
+    "q": "Ergänze (sie, Plural): Die Nachbarn öffnen ___ Fenster. (das Fenster, Singular)",
+    "a": "ihr",
+    "alternatives": [],
+    "why": "Their window: neuter Akkusativ without ending."
+  },
+  {
+    "q": "Ergänze (Sie, formell): Ich danke Ihnen für ___ Nachricht.",
+    "a": "Ihre",
+    "alternatives": [],
+    "why": "Formal Ihr-, feminine Akkusativ -e."
+  },
+  {
+    "q": "Ergänze (ich): Die Heizung in ___ Wohnung ist kaputt.",
+    "a": "meiner",
+    "alternatives": [],
+    "why": "Fixed location, in + feminine Dativ."
+  },
+  {
+    "q": "Ergänze (ich): Während ___ Studiums habe ich gearbeitet.",
+    "a": "meines",
+    "alternatives": [],
+    "why": "Formal während + neuter Genitiv -es."
+  },
+  {
+    "q": "Ergänze (er): Die Tasche ___ Mutter steht im Flur.",
+    "a": "seiner",
+    "alternatives": [],
+    "why": "Possession: feminine Genitiv -er."
+  },
+  {
+    "q": "Ergänze beide Wörter (ich, neu): Ich treffe ___ ___ Nachbarn. (der Nachbar, Singular)",
+    "a": "meinen neuen",
+    "alternatives": [],
+    "why": "Masculine Akkusativ possessive -en and adjective -en."
+  }
+],
+  "0-6": [
+  {
+    "q": "Der Stift gehört mir. Das ist ___. (mein)",
+    "a": "meiner",
+    "alternatives": [],
+    "why": "Der Stift: masculine Nominativ standalone meiner."
+  },
+  {
+    "q": "Die Tasche gehört dir. Das ist ___. (dein)",
+    "a": "deine",
+    "alternatives": [],
+    "why": "Die Tasche: feminine Nominativ standalone deine."
+  },
+  {
+    "q": "Das Handy gehört mir. Das ist ___. (mein)",
+    "a": "meins",
+    "alternatives": [
+      "meines"
+    ],
+    "why": "Das Handy: neuter Nominativ standalone meins or meines."
+  },
+  {
+    "q": "Die Schuhe gehören uns. Das sind ___. (unser)",
+    "a": "unsere",
+    "alternatives": [],
+    "why": "Plural Nominativ standalone unsere."
+  },
+  {
+    "q": "Ich habe meinen Schlüssel verloren. Kann ich ___ benutzen? (dein)",
+    "a": "deinen",
+    "alternatives": [],
+    "why": "Masculine Akkusativ standalone deinen."
+  },
+  {
+    "q": "Meine Jacke ist nass. Ich nehme ___. (dein)",
+    "a": "deine",
+    "alternatives": [],
+    "why": "Feminine Akkusativ standalone deine."
+  },
+  {
+    "q": "Mein Handy ist kaputt. Kann ich ___ benutzen? (dein)",
+    "a": "deins",
+    "alternatives": [
+      "deines"
+    ],
+    "why": "Neuter Akkusativ standalone deins or deines."
+  },
+  {
+    "q": "Ich habe keine Stifte. Kann ich ___ nehmen? (ihr, Plural von du)",
+    "a": "eure",
+    "alternatives": [],
+    "why": "Plural Akkusativ standalone eure."
+  },
+  {
+    "q": "Dein Auto ist kaputt. Wir fahren mit ___. (mein)",
+    "a": "meinem",
+    "alternatives": [],
+    "why": "Mit + neuter Dativ standalone meinem."
+  },
+  {
+    "q": "Meine Schwester ist krank. Wie geht es ___? (dein)",
+    "a": "deiner",
+    "alternatives": [],
+    "why": "Es geht + feminine Dativ standalone deiner."
+  },
+  {
+    "q": "Unsere Kinder sind gesund. Wie geht es ___? (ihr, Plural von du)",
+    "a": "euren",
+    "alternatives": [],
+    "why": "Es geht + plural Dativ standalone euren."
+  },
+  {
+    "q": "Ist das Ihr Koffer? Nein, ___ ist blau. (mein)",
+    "a": "meiner",
+    "alternatives": [],
+    "why": "Masculine Nominativ standalone meiner."
+  },
+  {
+    "q": "Ergänze das Personalpronomen (er): Ich helfe ___.",
+    "a": "ihm",
+    "alternatives": [],
+    "why": "Helfen takes Dativ personal pronoun ihm, not ihn."
+  },
+  {
+    "q": "Ergänze den Possessivartikel (er): Ich helfe ___ Bruder.",
+    "a": "seinem",
+    "alternatives": [],
+    "why": "Er → sein-, masculine Dativ -em."
+  },
+  {
+    "q": "Ergänze das Possessivpronomen (mein): Dein Bruder braucht Hilfe, ich helfe ___.",
+    "a": "meinem",
+    "alternatives": [],
+    "why": "Standalone replaces meinem Bruder; helfen takes Dativ."
+  },
+  {
+    "q": "Ergänze das Personalpronomen (sie, Singular): Ich sehe ___.",
+    "a": "sie",
+    "alternatives": [],
+    "why": "Sehen takes Akkusativ; feminine personal pronoun sie."
+  }
+]
 };
 const FOUNDATION_TABLES = {
   0: {
@@ -128,4 +340,9 @@ const FOUNDATION_TABLES = {
       ["sie/Sie","sich / sich","Sie erholen sich."]
     ]
   }
+,
+  5: {"headers": ["Kasus", "Maskulin", "Feminin", "Neutrum", "Plural"], "rows": [["Nominativ", "mein", "meine", "mein", "meine"], ["Akkusativ", "meinen", "meine", "mein", "meine"], ["Dativ", "meinem", "meiner", "meinem", "meinen"], ["Genitiv", "meines", "meiner", "meines", "meiner"]]},
+  6: {"headers": ["Kasus", "Maskulin", "Feminin", "Neutrum", "Plural"], "rows": [["Nominativ", "meiner", "meine", "meins / meines", "meine"], ["Akkusativ", "meinen", "meine", "meins / meines", "meine"], ["Dativ", "meinem", "meiner", "meinem", "meinen"]]}
 };
+const POSSESSIVE_STEMS={"headers": ["Besitzer", "Possessivstamm", "Bedeutung"], "rows": [["ich", "mein-", "my"], ["du", "dein-", "your (informal singular)"], ["er / es", "sein-", "his / its"], ["sie (Singular)", "ihr-", "her"], ["wir", "unser-", "our"], ["ihr", "euer- / eur-", "your (informal plural)"], ["sie (Plural)", "ihr-", "their"], ["Sie (formell)", "Ihr-", "your (formal)"]]};
+const PERSONAL_CASE_TABLE={"headers": ["Nominativ", "Akkusativ", "Dativ"], "rows": [["ich", "mich", "mir"], ["du", "dich", "dir"], ["er", "ihn", "ihm"], ["sie", "sie", "ihr"], ["es", "es", "ihm"], ["wir", "uns", "uns"], ["ihr", "euch", "euch"], ["sie / Sie", "sie / Sie", "ihnen / Ihnen"]]};
