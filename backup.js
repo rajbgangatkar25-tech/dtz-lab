@@ -232,11 +232,12 @@ function dtzValidateBackup(raw){
     const ids=new Set();
     next.custom=dtzBackupArray(source.custom,'Eigene Karten').map((v,i)=>{
       const o=dtzBackupObject(v,'Eigene Karte '+(i+1));
-      dtzBackupFields(o,['id','u','de','en','form','example','chunk','page'],'Eigene Karte');
+      dtzBackupFields(o,['id','u','de','en','tr','form','example','chunk','page'],'Eigene Karte');
       const id=dtzBackupIdentifier(o.id,'Eigene Karte-ID');
       if(ids.has(id)||/^(v|b)\d+$/.test(id))dtzBackupError('Doppelte oder reservierte Karten-ID.');
       ids.add(id);
       const c={id,u:Number(dtzBackupUnit(o.u??0,'Eigene Karte',false)),de:dtzBackupString(o.de,'Deutsch',1000,true),en:dtzBackupString(o.en,'Englisch',2000,true)};
+      if(dtzBackupOwn(o,'tr'))c.tr=dtzBackupString(o.tr,'Türkisch',2000);
       for(const k of ['form','example','chunk']) c[k]=dtzBackupOwn(o,k)?dtzBackupString(o[k],k,10000):'';
       if(dtzBackupOwn(o,'page')){if(typeof o.page==='number')c.page=dtzBackupInt(o.page,'Seite',1,9999);else c.page=dtzBackupString(o.page,'Seite',100);}
       return c;

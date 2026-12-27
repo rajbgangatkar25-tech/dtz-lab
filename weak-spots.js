@@ -272,10 +272,11 @@ function weakFeedback(item,run){
     else if(item.lastOutcome==='early-correct')message='Correct, but this was earlier than the scheduled review. It does not advance your spaced-review streak.';
     else message='Correct.';
   } else message='This question is back in your error queue for 24 hours from now. Review the explanation and try again if you want.';
-  return '<div class="weak-feedback '+(run.ok?'weak-feedback-ok':'weak-feedback-bad')+'" role="status"><strong>'+(run.ok?'✓ Richtig':'Nicht ganz richtig')+'</strong>'+(run.typed?'<p>Deine Antwort: '+weakEscape(run.typed)+'</p>':'')+(item.a?'<p>Richtige Antwort: <b>'+weakEscape(item.a)+'</b></p>':'')+(item.why?'<p lang="en">'+weakEscape(item.why)+'</p>':'')+'<p class="weak-retention" lang="en">'+weakEscape(message)+'</p><div class="weak-next-actions"><button class="primary" data-weak-action="next">Nächster Fehler</button>'+(item.status!=='cleared'?'<button class="ghost" data-weak-action="retry">Noch einmal jetzt</button>':'')+'</div></div>';
+  return '<div class="weak-feedback '+(run.ok?'weak-feedback-ok':'weak-feedback-bad')+'" role="status"><strong>'+(run.ok?'✓ Richtig':'Nicht ganz richtig')+'</strong>'+(run.typed?'<p>Deine Antwort: '+weakEscape(run.typed)+'</p>':'')+(item.a?'<p>Richtige Antwort: <b>'+weakEscape(item.a)+'</b></p>':'')+(item.why?'<p lang="en">'+(item.category==='grammar'&&dtzTurkish()?dtzGrammarFeedback(item,item.type==='concept'?String(item.id).match(/^c-(\d+-\d+)-/)?.[1]:grammarQuestionKey(item)):weakEscape(dtzSupport(item.why)))+'</p>':'')+'<p class="weak-retention" lang="en">'+weakEscape(dtzSupport(message))+'</p><div class="weak-next-actions"><button class="primary" data-weak-action="next">Nächster Fehler</button>'+(item.status!=='cleared'?'<button class="ghost" data-weak-action="retry">Noch einmal jetzt</button>':'')+'</div></div>';
 }
 function weakReviewHTML(item,run){
   if(!item)return '';
+  item=dtzWeakDisplay(item);
   const audio=item.category==='listening'?weakSafeAudio(item.audio):'';
   const question=item.q||('Wiederhole die Aufgabe: '+item.id);
   const choices=run.options||[];
@@ -291,7 +292,7 @@ function weakReviewHTML(item,run){
     (item.dueAt>Date.now()&&!run.shown?'<p class="weak-schedule-note" lang="en">This is early practice. A correct answer now will not count as a spaced review.</p>':'')+
     (item.category==='reading'&&item.text?'<div class="weak-passage">'+weakEscape(item.text)+'</div>':'')+
     (item.category==='listening'?'<div class="weak-audio"><span>AUFNAHME</span>'+(audio?'<audio controls preload="metadata" playsinline src="'+weakEscape(audio)+'">Audio wird nicht unterstützt.</audio><a href="'+weakEscape(audio)+'" target="_blank" rel="noopener">MP3 direkt öffnen</a>':'<p lang="en">No audio file is attached to this older attempt. Use the original exercise if possible.</p>')+(item.text&&run.shown?'<details><summary>Transkript anzeigen</summary><p class="weak-passage">'+weakEscape(item.text)+'</p></details>':'')+'</div>':'')+
-    (item.category==='vocabulary'?'<span class="weak-direction">'+(item.direction==='de'?'DEUTSCH → ENGLISCH':'ENGLISCH → DEUTSCH · MIT ARTIKEL')+'</span>':'')+
+    (item.category==='vocabulary'?'<span class="weak-direction">'+(item.direction==='de'?'DEUTSCH → '+dtzLanguageName():dtzLanguageName()+' → DEUTSCH · MIT ARTIKEL')+'</span>':'')+
     '<div class="weak-question">'+weakEscape(question)+'</div>'+
     (hasChoices?'<div class="weak-options">'+choiceButtons+'</div>':isTyped?
       '<form class="weak-form" data-weak-form="true"><label for="weakAnswer">Deine Antwort</label><input id="weakAnswer" name="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Antwort eingeben" value="'+weakEscape(run.typed)+'" '+(run.shown?'disabled':'')+'><div class="weak-form-actions"><button type="submit" class="primary" '+(run.shown?'disabled':'')+'>Antwort prüfen</button><button type="button" class="ghost" data-weak-action="reveal" '+(run.shown?'disabled':'')+'>Lösung anzeigen</button></div></form>':
@@ -333,12 +334,13 @@ function weakSubmit(value,choice=null,force=null){
   if(!weakRun||weakRun.shown)return;
   const item=ensureWeakSpots()[weakRun.key];
   if(!item)return;
+  const displayItem=dtzWeakDisplay(item);
   if(force===null&&!String(value??'').trim()){
     if(typeof notify==='function')notify('Gib deine Antwort ein oder zeige die Lösung an.');
     return;
   }
   const candidate=String(value??'').trim();
-  const ok=force===null?[item.a,...(item.alternatives||[])].some(a=>weakNorm(a)===weakNorm(candidate)):Boolean(force);
+  const ok=force===null?[displayItem.a,...(displayItem.alternatives||[])].some(a=>displayItem.category==='vocabulary'&&displayItem.direction==='de'?dtzRecallMatches(candidate,a):weakNorm(a)===weakNorm(candidate)):Boolean(force);
   weakRun.shown=true;weakRun.ok=ok;weakRun.typed=candidate;weakRun.chosen=choice;
   logLearningAttempt({id:item.id,type:item.type,category:item.category,direction:item.direction,tag:item.tag,
     q:item.q,a:item.a,alternatives:item.alternatives,options:item.options,text:item.text,why:item.why,audio:item.audio,unit:item.unit,

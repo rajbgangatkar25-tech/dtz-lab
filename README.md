@@ -58,3 +58,16 @@ The DTZ assesses functional language proficiency at A2–B1, not memorisation of
 
 DW search failed due to the site's robots restriction; the accessible primary BAMF, Goethe and VHS material was sufficient. No claim is made to an exhaustive modern grammar checklist or to extraction from inaccessible pages.
 
+
+## Learning language (English / Türkçe)
+
+Use the globe button in the header to switch between English (EN, the
+default) and Turkish (TR). The choice is stored locally, independently of
+your learning progress. The German navigation, original examples, answer
+keys, listening audio, and timed exam questions are unchanged.
+
+Turkish support includes all 825 built-in vocabulary meanings, all 62 grammar
+topic explanations, all 348 grammar/example phrase glosses, and all 434
+individual or mock reading/listening answer explanations. Grammar drill feedback uses reviewed Turkish explanations of the relevant rule; additional lesson instructions use offline machine-assisted translation. Turkish content has not been reviewed by a native Turkish teacher.
+The original English content remains accessible via EN. Custom vocabulary can
+optionally store a Turkish meaning and is never sent to a translation service.
